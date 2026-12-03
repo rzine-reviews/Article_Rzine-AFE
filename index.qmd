@@ -52,42 +52,42 @@ Différentes méthodes ont été développées au fil du temps. Par exemple, cer
 
 Le schéma ci-dessous permet d'avoir une vue synthétique des méthodes d'analyse factorielle couramment employées en SHS. La représentation n'est pas exhaustive mais permet au lecteur de s'y retrouver parmi les différentes méthodes d'analyses existantes.
 
-Les différents acronymes sont détaillés au fur et à mesure de la lecture du texte. Afin d'éviter toute confusion, les acronymes des méthodes d'analyses factorielles anglo-saxonnes sont repris dans leurs versions anglaises.
+Les différents acronymes sont détaillés au fur et à mesure de la lecture du texte. Afin d'éviter toute confusion, les acronymes des méthodes d'analyses factorielles développé plutôt dans un contexte anglo-saxon sont repris dans leurs versions anglaises, et nous en parlerons sous le terme générique *Factorial Analysis*.
 Les méthodes AFDM (Analyse Factorielle de Données Mixtes), AFM (Analyse Factorielle Multiple) et AFMH (Analyse Factorielle Multiple Hiérarchique) ne sont évoquées que dans la figures ci-après et ne seront donc pas traitées dans cette article.
 
 ![](figures/panorama_af_def.png){fig-align="center"}
 
-Derrière ces deux écoles il y a des postures, des hypothèses fortes et différentes. Outre la question de la variance et des facteurs latents rapidement évoquée précédemment, et qui sera développée au point 2, il y a une différence fondamentale de posture épistemique et donc d’hypothèse de départ. 
+Derrière ces deux "écoles" il y a des postures, des hypothèses fortes et différentes. Outre la question de la variance et des facteurs latents rapidement évoquée précédemment, et qui sera développée au point 2, il y a une différence fondamentale de posture épistemique et donc d’hypothèse de départ. 
 
-Dans le cadre de l’analyse *à la française*, l'approche est inductive, il s'agit de décrire, d'explorer des relations et des distances. Pour Benzécri : *"le modèle doit suivre les données, non l'inverse"* [@Benzecri1973AnalyseDonnees, p. 6]. Il n'y a donc pas de modèle théorique préalable qui puisse être validé par ces analyses. L'objectif est exploratoire. Il n'a pas de distribution supposée, pas de facteurs pré-existants postulés.
+Dans le cadre de l’analyse *"géométrique"* (ACP, AFC et ACM), l'approche est inductive, il s'agit de décrire, d'explorer des relations et des distances. Pour Benzécri : *"le modèle doit suivre les données, non l'inverse"* [@Benzecri1973AnalyseDonnees, p. 6]. Il n'y a donc pas de modèle théorique préalable qui puisse être validé par ces analyses. L'objectif est exploratoire. Il n'a pas de distribution supposée, pas de facteurs pré-existants postulés.
 
-En revanche, le socle de l’analyse factorielle *à l’anglo-saxone* est basé sur la confrontation d'un modèle théorique aux données. Le postulat de départ repose sur l’existence de facteurs latents pré-existant. C'est l'hypothèse fondatrice et la plus forte : les variables observées sont causées par des construits sous-jacents non mesurables directement (les facteurs latents). Les facteurs ne sont pas construits par l'analyse, ils lui pré-existent et portent une part explicative de la structuration des données obtenue. Le chercheur doit avoir une théorie *a priori* afin de mener de telles analyses. Il s'agit d'une posture hypothético-déductive.
+En revanche, le socle de l’analyse factorielle *"modélisante"* (EFA, CFA) est basé sur la confrontation d'un modèle théorique aux données. Le postulat de départ repose sur l’existence de facteurs latents pré-existant. C'est l'hypothèse fondatrice et la plus forte : les variables observées sont causées par des construits sous-jacents non mesurables directement (les facteurs latents). Les facteurs ne sont pas construits par l'analyse, ils lui pré-existent et portent une part explicative de la structuration des données obtenue. Le chercheur doit avoir une théorie *a priori* afin de mener de telles analyses. Il s'agit d'une posture hypothético-déductive.
 
 
-Si l'ACP et les méthodes popularisées par Benzécri ont su rester à la postérité et servir dans toutes les SHS, notamment grâce à la mise en oeuvre des méthodes pour travailler sur des données qualitatives, il peut être utile de se rappeler qu'il en existe d'autres. Les méthodes relevant de l'école anglo-saxonne, si elles sont très utilisées en psychologie - discipline de Spearman, restent plus rares dans les autres sciences humaines et sociales.
+Si l'ACP et les méthodes popularisées par Benzécri ont su rester à la postérité et servir dans toutes les SHS, notamment grâce à la mise en oeuvre des méthodes pour travailler sur des données qualitatives, il peut être utile de se rappeler qu'il en existe d'autres. Les méthodes de *Factorial Analysis*, si elles sont très utilisées en psychologie - discipline de Spearman, restent plus rares dans les autres sciences humaines et sociales.
 
-Dans cet article nous centrerons notre présentation sur les méthodes d'analyses factorielles développées dans le contexte anglo-saxon. Contrairement aux analyses factorielles de l'école française qui sont employées dans un objectif exploratoire, ces méthodes de l'école anglaise ont une approche modélisante, comme exposé précédemment. 
+Dans cet article nous centrerons notre présentation sur ces méthodes de *Factorial Analysis*. Contrairement aux analyses factorielles dites géométriques qui sont employées dans un objectif exploratoire, ces méthodes ont une approche modélisante, comme exposé précédemment. 
 
 Nous présenterons deux types d'analyses qui peuvent être réalisées indépendamment mais qui sont souvent présentées successivement. Dans un premier temps nous présenterons l'analyse factorielle exploratoire (EFA), qui comme son nom ne l'indique pas n'est pas réalisée dans une approche totalement exploratoire, car sa mise en oeuvre implique des hypothèses précises que l'analyse testera. Puis dans un second temps nous présenterons l'analyse factorielle confirmatoire (CFA), qui permet de tester la persistance d'une structuration des données en éprouvant un modèle pré-défini soit par une analyse exploratoire réalisée dans une étape préalable, soit par ces deux types d'analyses factorielles exploratoires et confirmatoires réalisées par d'autres auteurs. En effet, la particularité de ce type d'analyse est la recherche de la persistance d'une structuration de données alors modélisée. Très utilisées en Psychologie pour le développement et l'utilisation d'outils psychométriques (sous forme de questionnaire), les professionnels de santé vont pouvoir reprendre des outils développés par d'autres sans courir le risque qu'ils fonctionnent différemment. Il est donc essentiel pour les chercheurs de s'assurer de la stabilité de ces outils avant de les diffuser. Par exemple, afin de déterminer si un patient est déprimé ou non, les professionnels de santé vont utiliser un outil psychométrique dédié. Il n'est pas envisageable que cet outil détermine à tort qu'une personne n'ait pas besoin de suivi psychologique parce que l'outil aurait été mal conçu. 
 
 
-# Les méthodes anglaises d'Analyses Factorielles pour quoi faire ?
+# Les méthodes de Factorial Analysis pour quoi faire ?
 
 Ces méthodes visent à explorer (dans le cadre d'une EFA) ou à valider (dans le cadre d'une CFA) la structure sous-jacente d'une base de donnée en identifiant des facteurs latents qui vont expliquer les relations entre les variables de cette base de données.
 
 Qu'est-ce qu'un facteur latent ? C'est une variable qui est sous-jacente, car non observée ou mesurée directement. Ce facteur sous-jacent est postulé pour expliquer les covariances (ou corrélations) entre l'ensemble des variables observées, sélectionnées au préalable dans le cadre d'hypothèses théoriques. Les variables observées, sont mesurées directement, tandis que les facteurs latents ne le sont pas.
 
-Cette notion de facteur latent est au coeur de ces méthodes d'analyses factorielles. En effet l'idée centrale de ces méthodes est que les variables mesurées sont influencées par ces facteurs latents, et que ces facteurs vont expliquer la structure des relations des variables entre elles. Chaque facteur latent est associé à un groupe de variables qui partagent une variance commune. En d'autres termes, le facteur latent exprime l'information partagée par un ensemble de variables.
+Cette notion de facteur latent est au coeur de ces méthodes. En effet, l'idée centrale de ces méthodes est que les variables mesurées sont influencées par ces facteurs latents, et que ces facteurs vont expliquer la structure des relations des variables entre elles. Chaque facteur latent est associé à un groupe de variables qui partagent une variance commune. En d'autres termes, le facteur latent exprime l'information partagée par un ensemble de variables.
 
-Supposons que nous avons une base de données constituée de variables mesurant un ensemble de critères observables. Par exemple, lors d'un match de rugby nous avons collecté le nombre de mètres parcourus, de points marqués, du nombre de passes, de plaquages... On pourrait postuler l'existance de facteurs latents qu'on pourrait appeler *performance* et *vision de jeu*. Ces deux facteurs latents ne peuvent pas être mesurés directement, mais peuvent être postulés pour tenter d'expliquer la variation commune des variables observées/mesurées qui rendent compte de ces deux facteurs latents.
+Supposons que nous avons une base de données constituée de variables mesurant un ensemble de critères observables. Par exemple, lors d'un match de rugby nous avons collecté le nombre de mètres parcourus, de points marqués, du nombre de passes, de plaquages... On pourrait postuler l’existence de facteurs latents qu'on pourrait appeler *performance* et *vision de jeu*. Ces deux facteurs latents ne peuvent pas être mesurés directement, mais peuvent être postulés pour tenter d'expliquer la variation commune des variables observées/mesurées qui rendent compte de ces deux facteurs latents.
 
-Notre objectif lors de la réalisation d'une EFA sera d'identifier le nombre et la nature de ces facteurs latents et de comprendre comment ils sont associés et reliés aux variables mesurées. Cette méthode va donc permettre de faire émerger un pattern de relations entre ces variables. La structuration des facteurs obtenus ne sera peut-être pas exactement celle envisagée au départ, mais l'EFA, bien que mentionnée comme exploratoire, nécessite d'avoir des hypothèses concernant l'existance des facteurs latents précisément testés. Par la suite une CFA pourra être envisagée afin de vérifier si la structure obtenue avec l'EFA est retrouvée auprès d'un autre échantillon d'une même population. 
+Notre objectif lors de la réalisation d'une EFA sera d'identifier le nombre et la nature de ces facteurs latents et de comprendre comment ils sont associés et reliés aux variables mesurées. Cette méthode va donc permettre de faire émerger un pattern de relations entre ces variables. La structuration des facteurs obtenus ne sera peut-être pas exactement celle envisagée au départ, mais l'EFA, bien que mentionnée comme exploratoire, nécessite d'avoir des hypothèses concernant l’existence des facteurs latents précisément testés. Par la suite une CFA pourra être envisagée afin de vérifier si la structure obtenue avec l'EFA est retrouvée auprès d'un autre échantillon d'une même population. 
 
-Ainsi, si l'objectif est d'explorer et d'identifier des dimensions explicatives sous-jacentes, qui influencent des variables observées, comme c'est souvent le cas en SHS, les analyses factorielles de l'école anglo-saxonne s'avéreront être un bon choix.
+Ainsi, si l'objectif est d'explorer et d'identifier des dimensions explicatives sous-jacentes, qui influencent des variables observées, comme c'est souvent le cas en SHS, les méthodes du champs des Factorial Analysis s'avéreront être un bon choix.
 
-## ACP et FA, quelles différences ?
+## ACP et Factorial Analysis, quelles différences ?
 
-Les différences entre ces deux familles de méthodes sont donc importantes. Elles ne sont pas seulement épistémiques mais aussi statistiques et pas toujours si simples à appréhender intuitivement. Nous l’avons évoqué, ces méthodes vont différer tant dans leur objectif que dans leur approche. Voici trois nouveaux points de divergence, qu'il est nécessaire de prendre en compte pour faire un choix éclairé entre **Analyse en Composantes Principales** et **Analyse Factorielle** : l'objectif statistique principal, la nature des variables et l'interprétation des résultats.
+Les différences entre ces deux familles de méthodes sont donc importantes. Elles ne sont pas seulement épistémiques mais aussi statistiques et pas toujours si simples à appréhender intuitivement. Nous l’avons évoqué, ces méthodes vont différer tant dans leur objectif que dans leur approche. Voici trois nouveaux points de divergence, qu'il est nécessaire de prendre en compte pour faire un choix éclairé entre **Analyse en Composantes Principales** et **Factorial Analysis**(FA) : l'objectif statistique principal, la nature des variables et l'interprétation des résultats.
 
 
 1- L'objectif statistique principal :
@@ -114,7 +114,7 @@ L'interprétation, repose sur l'étude des charges factorielles associées à ch
 
 Le choix entre ces deux familles de méthodes repose globalement sur ce que l'on veut étudier et de ce que l'on veut faire de la variance. Si on considère qu'il n'y a pas de facteur latent et que l'on souhaite conserver le maximum de la variance des données alors les méthodes de la famille des ACP est un choix tout à fait pertinent. En revanche, si on envisage une structure sous-jacente à nos données, et donc la présence de facteurs latents, et que l'on estime qu'il n'est pas forcément nécessaire de conserver toute la variance de nos données, mais uniquement celle qui est partagée entre nos variables, alors les FA seront le bon choix.
 
-## Limites des FA
+## Limites des Factorial Analysis (FA)
 
 Comme toutes les méthodes d'analyse de données les FA comportent des limites.
 
@@ -136,7 +136,7 @@ A l'inverse, si les variables retenues pour l'analyse sont trop fortement corré
 
 La subjectivité de l'interprétation peut aussi être une limite, notamment sur l'identification et l'interprétation des facteurs latents, qui dépendra beaucoup du chercheur et de son positionnement théorique.
 
-## Les FA aujourd'hui en sciences humaines
+## Les Factorial Analysis (FA) aujourd'hui en sciences humaines
 
 En SHS aujourd'hui les FA sont surtout utilisées en psychologie, et ce depuis de nombreuses années.
 La validation des tests psychométriques constitue un exemple classique de l’utilisation de l'EFA et de son utilisation conjointe avec l'Analyse factorielle confirmatoire (CFA), à l'image de l'association régulièrement employée entre ACP et CAH (Classification Ascendante Hiérarchique) pour classer des observations. 
@@ -189,7 +189,7 @@ Les packages non-spécifiques aux méthodes présentées :
 
 # Les données
 
-L'idée de cet article est de présenter des méthodes d'analyse factorielle issues de l'école anglo-saxonne et de voir comment elles peuvent constituer une alternative aux analyses en composantes principales.
+L'idée de cet article est de présenter des méthodes d'analyse factorielle issues du champs des Factorial Analysis et de voir comment elles peuvent constituer une alternative aux analyses factorielles dites géométriques.
 
 Pour illustrer l'intérêt de ces méthodes en dehors de la psychologie, nous utiliserons des données issues de travaux en géographie. Ces dernières portent sur le prix de l'immobilier. La dimension spatiale de ces données ne sera pas exploitée, ce n'est pas l'objectif des analyses factorielles. 
 
@@ -708,7 +708,7 @@ Ces EFA réalisées sur la moitié de l'échantillon de données indiquent la po
 
 Les structures obtenues, suite aux analyses factorielles exploratoires menées, s'ajustent-elles aux données d'un autre échantillon (tel que la base *testp*) ? Quel est le meilleur modèle celui à 1 ou 2 facteurs ? Afin de répondre à cette question et d'éprouver le modèle théorique envisagé, il est nécessaire de réaliser des analyses factorielles confirmatoires.
 
-# L'Analyse factorielle confirmatoire
+# L'Analyse factorielle confirmatoire (CFA)
 
 L'analyse factorielle confirmatoire est une technique statistique utilisée pour tester un modèle factoriel.
 
