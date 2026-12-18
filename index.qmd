@@ -170,27 +170,27 @@ pacman::p_load(
 
 Les packages spécifiques aux méthodes d'analyse factorielle présentées : 
 
-- *[EFA.dimensions](https://cran.r-project.org/web/packages/EFA.dimensions/index.html)*, *[nfactors](https://cran.r-project.org/web/packages/nFactors/index.html)*, *[psych](https://cran.r-project.org/web/packages/psych/index.html)* et *[parallel](https://stat.ethz.ch/R-manual/R-devel/library/parallel/doc/parallel.pdf)* sont utilisés pour vérifier si les données sont factorisables grâce à différents indices statistiques (KMO, etc.). Ils permettent également de déterminer le nombre de facteurs optimal à retenir selon l'ensemble de données soumis à l'analyse.
+- [`EFA.dimensions`](https://cran.r-project.org/web/packages/EFA.dimensions/index.html), [`nfactors`](https://cran.r-project.org/web/packages/nFactors/index.html), [`psych`](https://cran.r-project.org/web/packages/psych/index.html) et [`parallel`](https://stat.ethz.ch/R-manual/R-devel/library/parallel/doc/parallel.pdf) sont utilisés pour vérifier si les données sont factorisables grâce à différents indices statistiques (KMO, etc.). Ils permettent également de déterminer le nombre de facteurs optimal à retenir selon l'ensemble de données soumis à l'analyse.
 
-- *[lavaan](https://lavaan.ugent.be/)* permet de réaliser des modèles statistiques impliquant des variables latentes, telles qu'elles existent dans les analyses factorielles exploratoires et confirmatoires.
+- [`lavaan`](https://lavaan.ugent.be/) permet de réaliser des modèles statistiques impliquant des variables latentes, telles qu'elles existent dans les analyses factorielles exploratoires et confirmatoires.
 
-- *[effectsize](https://cran.r-project.org/web/packages/effectsize/index.html)* pour interpréter les coefficients de l'analyse factorielle confirmatoire.
+- [`effectsize`](https://cran.r-project.org/web/packages/effectsize/index.html)` pour interpréter les coefficients de l'analyse factorielle confirmatoire.
 
-- *[semPlot](https://cran.r-project.org/web/packages/semPlot/index.html)* et *[semTools](https://cran.r-project.org/web/packages/semTools/index.html)* pour réaliser des equations structurelles méthode à laquelle appartient l'analyse factorielle confirmatoire.
+- [`semPlot`](https://cran.r-project.org/web/packages/semPlot/index.html) et [`semTools](https://cran.r-project.org/web/packages/semTools/index.html) pour réaliser des equations structurelles méthode à laquelle appartient l'analyse factorielle confirmatoire.
 
 Les packages non spécifiques aux méthodes présentées : 
 
-- *[pacman](https://cran.r-project.org/web/packages/pacman/index.html)* pour la gestion de packages.
+- [`pacman`](https://cran.r-project.org/web/packages/pacman/index.html) pour la gestion de packages.
 
-- *[dplyr](https://cran.r-project.org/web/packages/dplyr/index.html)* pour la manipulation de données.
+- [`dplyr`](https://cran.r-project.org/web/packages/dplyr/index.html) pour la manipulation de données.
 
-- *[parameters](https://cran.r-project.org/web/packages/parameters/index.html)* et *[table1](https://cran.r-project.org/web/packages/table1/vignettes/table1-examples.html)* pour réaliser des statistiques descriptives et des mises en forme de sortie exploitables directement.
+- [`parameters`](https://cran.r-project.org/web/packages/parameters/index.html) et [`table1](https://cran.r-project.org/web/packages/table1/vignettes/table1-examples.html) pour réaliser des statistiques descriptives et des mises en forme de sortie exploitables directement.
 
-- *[correlation](https://cran.r-project.org/web/packages/correlation/index.html)* et *[corrplot](https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html)* pour réaliser des corrélations et des graphiques tels que des corrélogrammes.
+- [`correlation`](https://cran.r-project.org/web/packages/correlation/index.html) et [`corrplot](https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html) pour réaliser des corrélations et des graphiques tels que des corrélogrammes.
 
-- *[usdm](https://cran.r-project.org/web/packages/usdm/usdm.pdf)* comprend des fonctions permettant d'explorer l'impact de différentes sources d'incertitudes dans des mesures d'association, que nous utiliserons surtout pour mesurer la multicolinéarité entre des variables.
+- [`usdm`](https://cran.r-project.org/web/packages/usdm/usdm.pdf) comprend des fonctions permettant d'explorer l'impact de différentes sources d'incertitudes dans des mesures d'association, que nous utiliserons surtout pour mesurer la multicolinéarité entre des variables.
 
-- *[ggraph](https://cran.r-project.org/web/packages/ggraph/index.html)*,  *[ggplot2](https://cran.r-project.org/web/packages/ggplot2/index.html)*,  *[RColorBrewer](https://cran.r-project.org/web/packages/RColorBrewer/index.html)* et *[see](https://cran.r-project.org/web/packages/see/index.html)* pour la production de représentations graphiques.
+- [`ggraph`](https://cran.r-project.org/web/packages/ggraph/index.html),  [`ggplot2`](https://cran.r-project.org/web/packages/ggplot2/index.html),  [`RColorBrewer`](https://cran.r-project.org/web/packages/RColorBrewer/index.html) et [`see`](https://cran.r-project.org/web/packages/see/index.html) pour la production de représentations graphiques.
 
 # Les données
 
