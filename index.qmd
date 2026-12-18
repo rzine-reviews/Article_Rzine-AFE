@@ -22,7 +22,7 @@ knitr::opts_chunk$set(
 
 # L'analyse factorielle
 
-*Comment rendre compte, de manière simple, de la complexité des différents types de relations qui existent entre plusieurs variables d'une base de données ?*
+**Comment rendre compte, de manière simple, de la complexité des différents types de relations qui existent entre plusieurs variables d'une base de données ?**
 
 C'est à cette question que permet, entre autres, de répondre l'analyse multivariée, et par extension les méthodes d'analyse factorielle qui appartiennent à ce champ de méthodes.
 
@@ -43,9 +43,9 @@ Les premiers à théoriser les méthodes d'analyses factorielles sont le mathém
 
 Ces pionniers des analyses factorielles travaillaient déjà sur les corrélations, et ce sont ces mêmes personnes qui ont donné leurs noms aux coefficients de corrélation  de Pearson et de Spearman.
 
-- Les *analyses factorielles - FA* dans le sens anglo-saxon du terme et qui se traduit par *factorial analysis*. Ces méthodes développées au début du XXe siècle par Charles Spearman (psychologue anglais) permettent de structurer des variables observées (aussi appelées « variables manifestes ») par l'hypothèse de l'influence de variables latentes orientant cette structuration. C'est pourquoi seule la variance partagée entre les différentes variables observées est retenue dans ce type d'analyse. C'est sur cette famille de méthodes que va porter ce présent article.
+- Les analyses factorielles - FA dans le sens anglo-saxon du terme et qui se traduit par *factorial analysis*. Ces méthodes développées au début du XXe siècle par Charles Spearman (psychologue anglais) permettent de structurer des variables observées (aussi appelées « variables manifestes ») par l'hypothèse de l'influence de variables latentes orientant cette structuration. C'est pourquoi seule la variance partagée entre les différentes variables observées est retenue dans ce type d'analyse. C'est sur cette famille de méthodes que va porter ce présent article.
 
-- Les *analyses factorielles - AF* « à la française », intègrent l'ACP développée par Pearson et renvoient au champ d'analyses élaboré sur la base de ces travaux. On y retrouve les méthodes notamment développées au milieu du XXe siècle par Jean-Paul Benzécri [-@Benzecri1973AnalyseDonnees], à savoir l’analyse factorielle des correspondances (AFC) et l’analyse des correspondances multiples (ACM) pour ne citer que les plus connues. Ces méthodes vont connaître leur essor en France dans les années 1970 [@Pages1979AnalyseFactorielle]. Il s'agit de méthodes exploratoires permettant d'observer la structuration des données observées sans hypothèse que celles-ci soient influencées par des variables latentes (non mesurables directement). Les dimensions obtenues ne préexistent pas à l'analyse. Dans ce cadre exploratoire, ces analyses portent sur toute la variance observée dans le jeu de données retenu pour l'analyse. 
+- Les analyses factorielles - AF « à la française », intègrent l'ACP développée par Pearson et renvoient au champ d'analyses élaboré sur la base de ces travaux. On y retrouve les méthodes notamment développées au milieu du XXe siècle par Jean-Paul Benzécri [-@Benzecri1973AnalyseDonnees], à savoir l’analyse factorielle des correspondances (AFC) et l’analyse des correspondances multiples (ACM) pour ne citer que les plus connues. Ces méthodes vont connaître leur essor en France dans les années 1970 [@Pages1979AnalyseFactorielle]. Il s'agit de méthodes exploratoires permettant d'observer la structuration des données observées sans hypothèse que celles-ci soient influencées par des variables latentes (non mesurables directement). Les dimensions obtenues ne préexistent pas à l'analyse. Dans ce cadre exploratoire, ces analyses portent sur toute la variance observée dans le jeu de données retenu pour l'analyse. 
 Les ACP font partie de la famille des analyses géométriques. Ces méthodes accordent une place prépondérante à la répartition géométrique des valeurs observées et recherchent la meilleure représentation des observations dans un sous-espace de dimension inférieure. La structure d'un tableau de données est représentée *via* les coordonnées obtenues par les valeurs des colonnes et des lignes. 
 Différentes méthodes ont été développées au fil du temps. Certaines méthodes portent uniquement sur l'analyse de variables quantitatives telles que l'ACP, alors que d'autres ont été développées spécifiquement pour l'analyse de variables qualitatives, par Jean-Paul Benzécri, telles que l'analyse factorielle des correspondances (AFC) ou l'analyse des correspondances multiples (ACM) [@Pages1979AnalyseFactorielle]. 
 
@@ -78,13 +78,13 @@ Qu'est-ce qu'un facteur latent ? C'est une variable qui est sous-jacente, car no
 
 Cette notion de facteur latent est au coeur de ces méthodes. En effet, l'idée centrale est que les variables mesurées sont influencées par ces facteurs latents, qui vont expliquer la structure des relations des variables entre elles. Chaque facteur latent est associé à un groupe de variables qui partagent une variance commune. En d'autres termes, le facteur latent exprime l'information partagée par un ensemble de variables.
 
-Supposons que nous avons une base de données constituée de variables mesurant un ensemble de critères observables. Par exemple, lors d'un match de rugby nous avons collecté le nombre de mètres parcourus, de points marqués, de passes, de plaquages... On pourrait postuler l’existence de facteurs latents qu'on pourrait appeler *performance* et *vision de jeu*. Ces deux facteurs latents ne peuvent pas être mesurés directement, mais peuvent être postulés pour tenter d'expliquer la variation commune des variables observées/mesurées qui rendent compte de ces deux facteurs latents.
+Supposons que nous avons une base de données constituée de variables mesurant un ensemble de critères observables. Par exemple, lors d'un match de rugby nous avons collecté le nombre de mètres parcourus, de points marqués, de passes, de plaquages... On pourrait postuler l’existence de facteurs latents qu'on pourrait appeler « performance » et « vision de jeu ». Ces deux facteurs latents ne peuvent pas être mesurés directement, mais peuvent être postulés pour tenter d'expliquer la variation commune des variables observées/mesurées qui rendent compte de ces deux facteurs latents.
 
 Notre objectif lors de la réalisation d'une EFA sera d'identifier le nombre et la nature de ces facteurs latents et de comprendre comment ils sont associés et reliés aux variables mesurées. Cette méthode va donc permettre de faire émerger un *pattern* de relations entre ces variables. La structuration des facteurs obtenus ne sera peut-être pas exactement celle envisagée au départ, mais l'EFA, bien que mentionnée comme exploratoire, nécessite d'avoir des hypothèses concernant l’existence des facteurs latents précisément testés. Par la suite une CFA pourra être envisagée afin de vérifier si la structure obtenue avec l'EFA est retrouvée auprès d'un autre échantillon d'une même population. 
 
-Ainsi, si l'objectif est d'explorer et d'identifier des dimensions explicatives sous-jacentes, qui influencent des variables observées, comme c'est souvent le cas en SHS, les méthodes du champs des Factorial Analysis s'avéreront être un bon choix.
+Ainsi, si l'objectif est d'explorer et d'identifier des dimensions explicatives sous-jacentes, qui influencent des variables observées, comme c'est souvent le cas en SHS, les méthodes du champs des factorial analysis s'avéreront être un bon choix.
 
-## ACP et Factorial Analysis, quelles différences ?
+## ACP et factorial analysis, quelles différences ?
 
 Les différences entre ces deux familles de méthode sont donc importantes. Elles ne sont pas seulement épistémiques mais aussi statistiques et pas toujours si simples à appréhender intuitivement. Nous l’avons évoqué, ces méthodes vont différer tant dans leur objectif que dans leur approche. Voici trois nouveaux points de divergence qu'il est nécessaire de prendre en compte pour faire un choix éclairé entre analyse en composantes principales et *factorial analysis* (FA) : l'objectif statistique principal, la nature des variables et l'interprétation des résultats.
 
@@ -93,10 +93,10 @@ Les différences entre ces deux familles de méthode sont donc importantes. Elle
 
 ACP et FA ont comme objectif commun la réduction de l'information, mais elles n'opèrent pas de la même manière.
 
-  - Les ACP : l'objectif est de réduire la dimensionnalité des données en utilisant les composantes principales. L'ACP va transformer les variables observées en un ensemble de variables non corrélées, que l'on appelle composantes principales, qui ne préexistaient pas à l'analyse contrairement aux facteurs latents.
-  La composante principale est une combinaison linéaire des variables originales qui prend en compte la part de variance la plus élevée présente dans les données. Ces composantes principales sont classées par ordre décroissant de l'importance de la variance qu'elles capturent. Tout l'enjeu de l'ACP est de définir des composantes principales qui permettent de réduire la dimensionnalité des données tout en conservant l'information essentielle contenue dans les variables d'origine. Les composantes principales étant des variables non corrélées, cela simplifie l'interprétation des relations entre les observations. 
-  *Pour résumer, l'objectif principal de l'ACP est de synthétiser les données en composantes principales en tentant de conserver le maximum de variance des variables de la base de données.*
-  - Les FA visent à explorer la structure sous-jacente des données en identifiant des facteurs latents qui expliquent les relations entre les variables observées. L'objectif est de réduire la dimensionnalité des données en se centrant sur la variance partagée entre les variables et non sur l'ensemble des données. Dans le cadre de l'EFA, une partie de la variance des données ne sera pas retenue dans le modèle, l'objectif n'étant pas de conserver le maximum de variance de l'ensemble de données, mais bien de se centrer sur la variance partagée entre les variables. Ces analyses sont généralement réalisées sur les variables d'un ensemble de données, contrairement aux analyses en composantes principales qui peuvent être effectuées aussi bien sur des variables que sur des observations.
+- Les ACP : l'objectif est de réduire la dimensionnalité des données en utilisant les composantes principales. L'ACP va transformer les variables observées en un ensemble de variables non corrélées, que l'on appelle composantes principales, qui ne préexistaient pas à l'analyse contrairement aux facteurs latents.La composante principale est une combinaison linéaire des variables originales qui prend en compte la part de variance la plus élevée présente dans les données. Ces composantes principales sont classées par ordre décroissant de l'importance de la variance qu'elles capturent. Tout l'enjeu de l'ACP est de définir des composantes principales qui permettent de réduire la dimensionnalité des données tout en conservant l'information essentielle contenue dans les variables d'origine. Les composantes principales étant des variables non corrélées, cela simplifie l'interprétation des relations entre les observations. 
+Pour résumer, l'objectif principal de l'ACP est de synthétiser les données en composantes principales en tentant de conserver le maximum de variance des variables de la base de données.
+
+- Les FA visent à explorer la structure sous-jacente des données en identifiant des facteurs latents qui expliquent les relations entre les variables observées. L'objectif est de réduire la dimensionnalité des données en se centrant sur la variance partagée entre les variables et non sur l'ensemble des données. Dans le cadre de l'EFA, une partie de la variance des données ne sera pas retenue dans le modèle, l'objectif n'étant pas de conserver le maximum de variance de l'ensemble de données, mais bien de se centrer sur la variance partagée entre les variables. Ces analyses sont généralement réalisées sur les variables d'un ensemble de données, contrairement aux analyses en composantes principales qui peuvent être effectuées aussi bien sur des variables que sur des observations.
   
 **2. La nature des variables**
 
@@ -113,7 +113,7 @@ L'interprétation repose sur l'étude des charges factorielles associées à cha
 
 Le choix entre ces deux familles de méthode repose globalement sur ce que l'on veut étudier et de ce que l'on veut faire de la variance. Si on considère qu'il n'y a pas de facteur latent et que l'on souhaite conserver le maximum de la variance des données alors les méthodes de la famille des ACP est un choix tout à fait pertinent. En revanche, si on envisage une structure sous-jacente à nos données, et donc la présence de facteurs latents, et que l'on estime qu'il n'est pas forcément nécessaire de conserver toute la variance de nos données mais uniquement celle qui est partagée entre nos variables, alors les FA sont le bon choix.
 
-## Limites des Factorial Analysis (FA)
+## Limites des factorial analysis (FA)
 
 Comme toutes les méthodes d'analyse de données, les FA comportent des limites.
 
@@ -135,7 +135,7 @@ A l'inverse, si les variables retenues pour l'analyse sont trop fortement corré
 
 La subjectivité de l'interprétation peut aussi être une limite, notamment sur l'identification et l'interprétation des facteurs latents, qui dépendra beaucoup du chercheur et de son positionnement théorique.
 
-## Les Factorial Analysis (FA) aujourd'hui en sciences humaines et sociales
+## Les factorial analysis (FA) aujourd'hui en sciences humaines et sociales
 
 En SHS aujourd'hui les FA sont surtout utilisées en psychologie, et ce depuis de nombreuses années.
 La validation des tests psychométriques constitue un exemple classique de l’utilisation de l'EFA et de son utilisation conjointe avec l'analyse factorielle confirmatoire (CFA), à l'image de l'association régulièrement employée entre ACP et CAH (classification ascendante hiérarchique) pour classer des observations. 
@@ -203,15 +203,15 @@ Les données statistiques proviennent de l’INSEE : 9 variables (sur la populat
 
 [^1]: En France, un EPCI (établissement public de coopération intercommunale) est une structure administrative qui regroupe plusieurs communes pour gérer certains services et projets en commun.
 
-- *prix_med* : prix médian par EPCI à la vente au m²
-- *perc_log_vac* : proportion des logements vacants
-- *perc_maison* : proportion des maisons
-- *perc_tiny_log* : proportion des petits logements
-- *dens_pop* : densité de population
-- *med_niveau_vis* : médiane du niveau de vie
-- *part_log_suroccup* : proportion des logements suroccupés
-- *part_agri_nb_emploi* : proportion des agriculteurs
-- *part_cadre_profintellec_nbemploi* : proportion des cadres et professions intellectuelles
+- `prix_med` : prix médian par EPCI à la vente au m²
+- `perc_log_vac` : proportion des logements vacants
+- `perc_maison` : proportion des maisons
+- `perc_tiny_log` : proportion des petits logements
+- `dens_pop` : densité de population
+- `med_niveau_vis` : médiane du niveau de vie
+- `part_log_suroccup` : proportion des logements suroccupés
+- `part_agri_nb_emploi` : proportion des agriculteurs
+- `part_cadre_profintellec_nbemploi` : proportion des cadres et professions intellectuelles
 
 
 
@@ -276,15 +276,15 @@ dfgraph <- subset(training,
   )
 )
 
-h1 <- hist(dfgraph$prix_med, main = "prix_med", cex.main = 1.7, xlab = NULL)
-h2 <- hist(dfgraph$perc_log_vac, main = "perc_log_vac", cex.main = 1.7, xlab = NULL)
-h3 <- hist(dfgraph$perc_maison, main = "perc_maison", cex.main = 1.7, xlab = NULL)
-h4 <- hist(dfgraph$perc_tiny_log, main = "perc_tiny_log", cex.main = 1.7, xlab = NULL)
-h5 <- hist(dfgraph$dens_pop, main = "dens_pop", cex.main = 1.7, xlab = NULL)
-h6 <- hist(dfgraph$med_niveau_vis, main = "med_niveau_vis", cex.main = 1.7, xlab = NULL)
-h7 <- hist(dfgraph$part_log_suroccup, main = "part_log_suroccup", cex.main = 1.7, xlab = NULL)
-h8 <- hist(dfgraph$part_agri_nb_emploi, main = "part_agri_nb_emploi", cex.main = 1.7, xlab = NULL)
-h9 <- hist(dfgraph$part_cadre_profintellec_nbemploi, main = "part_cadre_profintellec_nbemploi", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$prix_med, main = "prix_med", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$perc_log_vac, main = "perc_log_vac", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$perc_maison, main = "perc_maison", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$perc_tiny_log, main = "perc_tiny_log", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$dens_pop, main = "dens_pop", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$med_niveau_vis, main = "med_niveau_vis", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$part_log_suroccup, main = "part_log_suroccup", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$part_agri_nb_emploi, main = "part_agri_nb_emploi", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$part_cadre_profintellec_nbemploi, main = "part_cadre_profintellec_nbemploi", cex.main = 1.7, xlab = NULL)
 ```
 
 
@@ -412,7 +412,7 @@ Les résultats sont similaires pour les deux matrices réalisées sur les deux j
 
 Est-il absolument nécessaire de conserver toutes ces variables ? Apportent-elles toutes une part d'information singulière ou y a-t-il redondance d'information entre ces variables ? Leur coprésence dans le modèle à tester est-elle source de biais ?
 
-Pour ce choix il faut appliquer le principe de *parcimonie* : entre deux choix qui expliquent de manière adéquate les observations, il faut tendre vers le modèle le plus simple et le moins complexe.
+Pour ce choix il faut appliquer le principe de parcimonie : entre deux choix qui expliquent de manière adéquate les observations, il faut tendre vers le modèle le plus simple et le moins complexe.
 
 Ici nous choisissons de conserver toutes les variables, bien que très corrélées, nous estimons qu'elles ne renvoient pas à la même information et souhaitons les conserver dans notre modèle. 
 
@@ -432,7 +432,7 @@ vifstep(testp, method = "spearman")
 
 :::
 
-Bien que la fonction ne signale aucun problème de multicolinéarité, nous observons toutefois 2 VIF supérieurs à 5 : celui sur la variable représentant la part des *logements sur-occupés* et celui sur la *part de petits logements*. Le seuil à retenir pour considérer la présence de multicolinéarité à l'aide du VIF ne fait pas l'unanimité parmi les statisticiens. Dans notre exemple, nous nous basons sur la démonstration de Farrar & Glauber qui préconise un seuil de 5 [@Farrar1967Multicollinearity]. Nous choisissons donc de sortir la variable renseignant la part de logements sur-occupés. 
+Bien que la fonction ne signale aucun problème de multicolinéarité, nous observons toutefois 2 VIF supérieurs à 5 : celui sur la variable représentant la part des logements sur-occupés et celui sur la part de petits logements. Le seuil à retenir pour considérer la présence de multicolinéarité à l'aide du VIF ne fait pas l'unanimité parmi les statisticiens. Dans notre exemple, nous nous basons sur la démonstration de Farrar & Glauber qui préconise un seuil de 5 [@Farrar1967Multicollinearity]. Nous choisissons donc de sortir la variable renseignant la part de logements sur-occupés. 
 
 ```{r}
 # Suppression de la variable "part_log_suroccup"
@@ -491,19 +491,18 @@ Il est nécessaire que le test soit significatif (p < 0,05) pour accepter l'idé
 Pour réaliser les deux tests, nous pouvons utiliser le package `psych` et ses fonctions `KMO()` et `cortest.bartlett()`.
 
 ```{r}
-library(psych)
+
 # Test KMO
-KMO(trainingpp)
+psych::KMO(trainingpp)
 
 # Test de sphéricité
-cortest.bartlett(trainingpp, n = 587)
+psych::cortest.bartlett(trainingpp, n = 587)
 ```
 
 La fonction `check_factostructure()` du package `performance` est une alternative intéressante aux fonctions précedentes, car elle permet de réaliser les deux tests d'un coup.
 
 ```{r}
-library(performance)
-check_factorstructure(trainingpp)
+performance::check_factorstructure(trainingpp)
 ```
 
 Dans notre cas nous avons donc un KMO global méritoire (0,81) et des KMO par variable satisfaisants (de 0,71 à 0,91). Le test de sphéricité de Bartlett nous indique que la matrice de corrélation n'est pas une matrice d'identité. Nous pouvons donc nous lancer dans l'EFA.
@@ -540,7 +539,7 @@ plot(n, type = "line") + theme_modern()
 SCREE_PLOT(trainingpp, corkind = "spearman", verbose = T)
 ```
 
-Nous observons très clairement, grâce au graphique intitulé : *"How many factors to retain"*, que la majorité des méthodes font consensus sur trois facteurs latents (ligne rouge). Le tableau avec la colonne *n_Methods* indique que 6 méthodes s'accordent sur une structuration optimale des données en 2 facteurs latents. Toutefois, dans ce même tableau, nous observons que 5 méthodes suggèrent une structuration optimale des données en 1 facteur latent. 
+Nous observons très clairement, grâce au graphique intitulé : « *How many factors to retain*  », que la majorité des méthodes font consensus sur trois facteurs latents (ligne rouge). Le tableau avec la colonne `n_Methods` indique que 6 méthodes s'accordent sur une structuration optimale des données en 2 facteurs latents. Toutefois, dans ce même tableau, nous observons que 5 méthodes suggèrent une structuration optimale des données en 1 facteur latent. 
 En regard du faible nombre de variables testées, ces solutions en 2 ou 1 facteurs latents semblent pertinentes.
 C'est aussi une des forces de l'EFA de pouvoir faire émerger un seul facteur latent global qui s'exprime au travers de l'ensemble des variables observées testées. Ce peut être intéressant de réaliser un comparatif afin de savoir comment se structurent les données, si c'est plutôt en 1 ou 2 facteurs latents.
 
