@@ -186,7 +186,11 @@ Les packages non spécifiques aux méthodes présentées :
 
 - [`parameters`](https://cran.r-project.org/web/packages/parameters/index.html) et [`table1](https://cran.r-project.org/web/packages/table1/vignettes/table1-examples.html) pour réaliser des statistiques descriptives et des mises en forme de sortie exploitables directement.
 
+- [`performance`](https://cran.r-project.org/web/packages/performance/index.html) packages utilisé pour le calcul de mesures d'évaluation de la qualité des modèles, qui ne sont pas directement fourni en R base. Utilisé dans cette article pour les deux fonctions `check_factorstructure()` qui fait le KMO et le test de Bartlett, et `compare_performance()` qui compare les deux CFA sur leurs indices d'ajustement.
+
 - [`correlation`](https://cran.r-project.org/web/packages/correlation/index.html) et [`corrplot](https://cran.r-project.org/web/packages/corrplot/vignettes/corrplot-intro.html) pour réaliser des corrélations et des graphiques tels que des corrélogrammes.
+
+- [`datawizard`](https://cran.r-project.org/web/packages/datawizard/index.html) de la suite `easystats` aide à la préparation des données brutes pour les mettre au format requis, à l'application des étapes de prétraitement et des transformations statistiques. Utilisé ici pour la fonction `data_partition()` qui découpe aléatoirement la base en deux moitiés : l'échantillon d'entraînement pour l'EFA et l'échantillon test pour la CFA.
 
 - [`usdm`](https://cran.r-project.org/web/packages/usdm/usdm.pdf) comprend des fonctions permettant d'explorer l'impact de différentes sources d'incertitudes dans des mesures d'association, que nous utiliserons surtout pour mesurer la multicolinéarité entre des variables.
 
