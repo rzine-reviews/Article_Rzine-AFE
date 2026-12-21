@@ -266,7 +266,7 @@ Les représentations graphiques permettent d'appréhender les distributions des 
 
 ```{r}
 #| results: 'hide'
-#| layout-ncol: 3
+#| layout-ncol: 2
 
 dfgraph <- subset(training,
   select = c(
