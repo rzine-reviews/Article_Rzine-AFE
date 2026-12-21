@@ -43,7 +43,7 @@ Les premiers à théoriser les méthodes d'analyses factorielles sont le mathém
 
 Ces pionniers des analyses factorielles travaillaient déjà sur les corrélations, et ce sont ces mêmes personnes qui ont donné leurs noms aux coefficients de corrélation  de Pearson et de Spearman.
 
-- Les analyses factorielles - FA dans le sens anglo-saxon du terme et qui se traduit par *factorial analysis*. Ces méthodes développées au début du XXe siècle par Charles Spearman (psychologue anglais) permettent de structurer des variables observées (aussi appelées « variables manifestes ») par l'hypothèse de l'influence de variables latentes orientant cette structuration. C'est pourquoi seule la variance partagée entre les différentes variables observées est retenue dans ce type d'analyse. C'est sur cette famille de méthodes que va porter ce présent article.
+- Les analyses factorielles - FA dans le sens anglo-saxon du terme et qui se traduit par *factor analysis*. Ces méthodes développées au début du XXe siècle par Charles Spearman (psychologue anglais) permettent de structurer des variables observées (aussi appelées « variables manifestes ») par l'hypothèse de l'influence de variables latentes orientant cette structuration. C'est pourquoi seule la variance partagée entre les différentes variables observées est retenue dans ce type d'analyse. C'est sur cette famille de méthodes que va porter ce présent article.
 
 - Les analyses factorielles - AF « à la française », intègrent l'ACP développée par Pearson et renvoient au champ d'analyses élaboré sur la base de ces travaux. On y retrouve les méthodes notamment développées au milieu du XXe siècle par Jean-Paul Benzécri [-@Benzecri1973AnalyseDonnees], à savoir l’analyse factorielle des correspondances (AFC) et l’analyse des correspondances multiples (ACM) pour ne citer que les plus connues. Ces méthodes vont connaître leur essor en France dans les années 1970 [@Pages1979AnalyseFactorielle]. Il s'agit de méthodes exploratoires permettant d'observer la structuration des données observées sans hypothèse que celles-ci soient influencées par des variables latentes (non mesurables directement). Les dimensions obtenues ne préexistent pas à l'analyse. Dans ce cadre exploratoire, ces analyses portent sur toute la variance observée dans le jeu de données retenu pour l'analyse. 
 Les ACP font partie de la famille des analyses géométriques. Ces méthodes accordent une place prépondérante à la répartition géométrique des valeurs observées et recherchent la meilleure représentation des observations dans un sous-espace de dimension inférieure. La structure d'un tableau de données est représentée *via* les coordonnées obtenues par les valeurs des colonnes et des lignes. 
@@ -51,7 +51,7 @@ Différentes méthodes ont été développées au fil du temps. Certaines métho
 
 Le schéma ci-dessous permet d'avoir une vue synthétique des méthodes d'analyse factorielle couramment employées en SHS. La représentation n'est pas exhaustive mais permet au lecteur de s'y retrouver parmi les différentes méthodes d'analyses existantes.
 
-Les acronymes sont détaillés au fur et à mesure de la lecture du texte. Afin d'éviter toute confusion, les acronymes des méthodes d'analyse factorielle développées plutôt dans un contexte anglo-saxon sont repris dans leurs versions anglaises, et nous en parlerons sous le terme générique *factorial analysis*.
+Les acronymes sont détaillés au fur et à mesure de la lecture du texte. Afin d'éviter toute confusion, les acronymes des méthodes d'analyse factorielle développées plutôt dans un contexte anglo-saxon sont repris dans leurs versions anglaises, et nous en parlerons sous le terme générique *factor analysis*.
 Les méthodes AFDM (analyse factorielle de données mixtes), AFM (analyse factorielle multiple) et AFMH (analyse factorielle multiple hiérarchique) ne sont évoquées que dans la figure ci-après et ne seront pas traitées dans cet article.
 
 ![](figures/panorama_af_def.png){fig-align="center"}
@@ -63,14 +63,14 @@ Dans le cadre de l’analyse « géométrique » (ACP, AFC et ACM), l'approche e
 En revanche, le socle de l’analyse factorielle « modélisante » (EFA, CFA) est basé sur la confrontation d'un modèle théorique aux données. Le postulat de départ repose sur l’existence de facteurs latents préexistants. C'est l'hypothèse fondatrice et la plus forte : les variables observées sont causées par des construits sous-jacents non mesurables directement (les facteurs latents). Ils ne sont pas construits par l'analyse, ils lui préexistent et portent une part explicative de la structuration des données obtenues. Le chercheur doit avoir une hypothèse *a priori* afin de mener de telles analyses. Il s'agit d'une posture hypothético-déductive.
 
 
-Si l'ACP et les méthodes popularisées par Benzécri ont su rester à la postérité et servir dans toutes les SHS, notamment grâce à la mise en oeuvre des méthodes pour travailler sur des données qualitatives, il peut être utile de se rappeler qu'il en existe d'autres. Si les méthodes de *factorial analysis* sont très utilisées en psychologie, la discipline de Spearman, elles restent plus rares dans les autres sciences humaines et sociales.
+Si l'ACP et les méthodes popularisées par Benzécri ont su rester à la postérité et servir dans toutes les SHS, notamment grâce à la mise en oeuvre des méthodes pour travailler sur des données qualitatives, il peut être utile de se rappeler qu'il en existe d'autres. Si les méthodes de *factor analysis* sont très utilisées en psychologie, la discipline de Spearman, elles restent plus rares dans les autres sciences humaines et sociales.
 
-Dans cet article nous centrerons notre présentation sur ces méthodes de *factorial analysis*. Contrairement aux analyses factorielles dites géométriques qui sont employées dans un objectif exploratoire, ces méthodes ont une approche modélisante, comme exposé précédemment. 
+Dans cet article nous centrerons notre présentation sur ces méthodes de *factor analysis*. Contrairement aux analyses factorielles dites géométriques qui sont employées dans un objectif exploratoire, ces méthodes ont une approche modélisante, comme exposé précédemment. 
 
 Nous présenterons deux types d'analyses qui peuvent être réalisées indépendamment mais qui sont souvent présentées successivement. Dans un premier temps nous présenterons l'analyse factorielle exploratoire (EFA) qui, comme son nom ne l'indique pas, n'est pas réalisée dans une approche totalement exploratoire, car sa mise en oeuvre implique des hypothèses précises que l'analyse testera. Puis dans un second temps nous présenterons l'analyse factorielle confirmatoire (CFA), qui permet de tester la persistance d'une structuration des données en éprouvant un modèle prédéfini soit par une analyse exploratoire réalisée dans une étape préalable, soit par ces deux analyses factorielles exploratoire et confirmatoire réalisées par d'autres auteurs. Très utilisées en psychologie pour le développement et l'utilisation d'outils psychométriques (sous forme de questionnaire), les professionnels de santé vont pouvoir reprendre des outils développés par d'autres sans courir le risque qu'ils fonctionnent différemment. Il est donc essentiel pour les chercheurs de s'assurer de la stabilité de ces outils avant de les diffuser. Par exemple, afin de déterminer si un patient est déprimé ou non, les professionnels de santé vont utiliser un outil psychométrique dédié. Il n'est pas envisageable que cet outil détermine à tort qu'une personne n'ait pas besoin de suivi psychologique parce que l'outil aurait été mal conçu. 
 
 
-# Les méthodes de *factorial analysis* pour quoi faire ?
+# Les méthodes de *factor analysis* pour quoi faire ?
 
 Ces méthodes visent à explorer (dans le cadre d'une EFA) ou à valider (dans le cadre d'une CFA) la structure sous-jacente d'une base de données en identifiant des facteurs latents qui vont expliquer les relations entre les variables de cette base de données.
 
@@ -82,11 +82,11 @@ Supposons que nous avons une base de données constituée de variables mesurant 
 
 Notre objectif lors de la réalisation d'une EFA sera d'identifier le nombre et la nature de ces facteurs latents et de comprendre comment ils sont associés et reliés aux variables mesurées. Cette méthode va donc permettre de faire émerger un *pattern* de relations entre ces variables. La structuration des facteurs obtenus ne sera peut-être pas exactement celle envisagée au départ, mais l'EFA, bien que mentionnée comme exploratoire, nécessite d'avoir des hypothèses concernant l’existence des facteurs latents précisément testés. Par la suite une CFA pourra être envisagée afin de vérifier si la structure obtenue avec l'EFA est retrouvée auprès d'un autre échantillon d'une même population. 
 
-Ainsi, si l'objectif est d'explorer et d'identifier des dimensions explicatives sous-jacentes, qui influencent des variables observées, comme c'est souvent le cas en SHS, les méthodes du champs des factorial analysis s'avéreront être un bon choix.
+Ainsi, si l'objectif est d'explorer et d'identifier des dimensions explicatives sous-jacentes, qui influencent des variables observées, comme c'est souvent le cas en SHS, les méthodes du champs des factor analysis s'avéreront être un bon choix.
 
-## ACP et factorial analysis, quelles différences ?
+## ACP et factor analysis, quelles différences ?
 
-Les différences entre ces deux familles de méthode sont donc importantes. Elles ne sont pas seulement épistémiques mais aussi statistiques et pas toujours si simples à appréhender intuitivement. Nous l’avons évoqué, ces méthodes vont différer tant dans leur objectif que dans leur approche. Voici trois nouveaux points de divergence qu'il est nécessaire de prendre en compte pour faire un choix éclairé entre analyse en composantes principales et *factorial analysis* (FA) : l'objectif statistique principal, la nature des variables et l'interprétation des résultats.
+Les différences entre ces deux familles de méthode sont donc importantes. Elles ne sont pas seulement épistémiques mais aussi statistiques et pas toujours si simples à appréhender intuitivement. Nous l’avons évoqué, ces méthodes vont différer tant dans leur objectif que dans leur approche. Voici trois nouveaux points de divergence qu'il est nécessaire de prendre en compte pour faire un choix éclairé entre analyse en composantes principales et *factor analysis* (FA) : l'objectif statistique principal, la nature des variables et l'interprétation des résultats.
 
 
 **1. L'objectif statistique principal**
@@ -113,7 +113,7 @@ L'interprétation repose sur l'étude des charges factorielles associées à cha
 
 Le choix entre ces deux familles de méthode repose globalement sur ce que l'on veut étudier et de ce que l'on veut faire de la variance. Si on considère qu'il n'y a pas de facteur latent et que l'on souhaite conserver le maximum de la variance des données alors les méthodes de la famille des ACP est un choix tout à fait pertinent. En revanche, si on envisage une structure sous-jacente à nos données, et donc la présence de facteurs latents, et que l'on estime qu'il n'est pas forcément nécessaire de conserver toute la variance de nos données mais uniquement celle qui est partagée entre nos variables, alors les FA sont le bon choix.
 
-## Limites des factorial analysis (FA)
+## Limites des factor analysis (FA)
 
 Comme toutes les méthodes d'analyse de données, les FA comportent des limites.
 
@@ -135,7 +135,7 @@ A l'inverse, si les variables retenues pour l'analyse sont trop fortement corré
 
 La subjectivité de l'interprétation peut aussi être une limite, notamment sur l'identification et l'interprétation des facteurs latents, qui dépendra beaucoup du chercheur et de son positionnement théorique.
 
-## Les factorial analysis (FA) aujourd'hui en sciences humaines et sociales
+## Les factor analysis (FA) aujourd'hui en sciences humaines et sociales
 
 En SHS aujourd'hui les FA sont surtout utilisées en psychologie, et ce depuis de nombreuses années.
 La validation des tests psychométriques constitue un exemple classique de l’utilisation de l'EFA et de son utilisation conjointe avec l'analyse factorielle confirmatoire (CFA), à l'image de l'association régulièrement employée entre ACP et CAH (classification ascendante hiérarchique) pour classer des observations. 
@@ -145,7 +145,7 @@ Afin de réaliser des tests standardisés pour évaluer des processus psychologi
 Les psychologues se sont tournés vers ces techniques de réduction des dimensions car, pour la plupart de leurs études, ils souhaitent se centrer sur la variance partagée entre chaque item, plutôt que de chercher à conserver la variance totale d'un ensemble de variables. Le processus méthodologique suivi permet de faire émerger une structure factorielle sans nécessairement la totalité des variables présentes. Cette structure factorielle permet d'observer comment les variables du jeu de données rendent compte des facteurs latents qui les sous-tendent. L'objectif finalement est de savoir « *Est-ce que je mesure bien ce que je pense mesurer ?* ». En d'autres termes, les questions posées aux répondants sont-elles adaptées pour accéder à une dimension latente non appréhendable directement. 
 
 
-:::{.callout-Important}
+:::{.callout-important}
 ## Point Important
 A partir du moment où un test psychométrique (en psychologie) ou un questionnaire est validé, c'est-à-dire qu'il a déjà été éprouvé par le couple EFA/CFA sur un jeu de données assez conséquent, avec une population ayant les mêmes caractéristiques, il n'est pas nécessaire de remettre en cause la structure du test. Nous pouvons directement procéder à une analyse factorielle confirmatoire (CFA), afin de vérifier si le modèle, pré-établi par d'autres, s'ajuste à nos données. Ceci est conseillé afin de ne pas multiplier les tests statistiques et entraîner une inflation de résultats faussement positifs (encore appelés erreur de type I). Cela permet ainsi d'étalonner les résultats et de comparer différentes populations à l'aide d'un même outil. Les psychologues ont des outils étalonnés pour mesurer les croyances dans les phénomènes paranormaux par exemple. On pourrait très bien imaginer que les sciences sociales procèdent à l'identique sur d'autres thématiques afin de soumettre le même questionnaire à différents échantillons d'une même population. 
 :::
@@ -199,7 +199,7 @@ Comment les méthodes d'analyse factorielles issues de l'école anglo-saxonne pe
 Pour illustrer l'intérêt de ces méthodes en dehors de la psychologie, nous utiliserons des données issues de travaux en géographie qui portent sur le prix de l'immobilier. Leur dimension spatiale ne sera pas exploitée car ce n'est pas l'objectif des analyses factorielles. 
 
 Les données du prix de l’immobilier par EPCI[^1] (prix médian au m²) sont issues des ventes observées sur l’année 2018, extraites depuis la base de données des notaires de France par Frédéric Audard et Alice Ferrari. Ce fichier a été simplifié pour ne conserver que les variables d’intérêt parmi une cinquantaine.
-Les données statistiques proviennent de l’INSEE : 9 variables (sur la population, le logement, le revenus et le niveau de vie, en 2019) ont été choisies pour leur potentialité à expliquer les variations des prix de l’immobilier.
+Les données statistiques proviennent de l’INSEE : 8 variables (sur la population, le logement, le revenus et le niveau de vie, en 2019) ont été choisies pour leur potentialité à expliquer les variations des prix de l’immobilier.
 
 [^1]: En France, un EPCI (établissement public de coopération intercommunale) est une structure administrative qui regroupe plusieurs communes pour gérer certains services et projets en commun.
 
@@ -374,9 +374,9 @@ plot(t222mah$`mcd_tp22$raw.mah`)
 testp <- t2p_B2
 ```
 
-18 observations ont également été supprimées de la base de données *test* (voir [Annexes](#annexes)). Après cette suppression, nous avons vérifié à nouveau la présence d'observdécidons de ne pas retirer davantage de données.Les données sans valeurs extrêmes sont dans l'objet *testp*.
+18 observations ont également été supprimées de la base de données *test* (voir [Annexes](#annexes)). Après cette suppression, nous avons vérifié à nouveau la présence d'outlier, et décidons de ne pas retirer davantage de données.Les données sans valeurs extrêmes sont dans l'objet *testp*.
 
-Ainsi, 43 *outliers* ont été retirés des bases de données sur le prix de l'immobilier. C'est-à-dire que 43 EPCI nous avons supprimé 43 EPCI ayant des valeurs très éloignées des autres sur cet aspect ont été supprimés. Parmi ceux-ci, « Le Grand Paris » et d'autres localités où le prix de l'immobilier est particulièrement élevé, telle que la communauté de communes d'Annemasse-Les Voirons, frontalière avec la Suisse. Le prix de l'immobilier n'est pas le seul élément qui caractérise les valeurs extrêmes identifiées, car notre analyse est multivariée et tient en compte d'autres indicateurs tels que la part de logements vacants ou le niveau de vie médian. 
+Ainsi, 43 *outliers* ont été retirés des bases de données sur le prix de l'immobilier. C'est-à-dire que 43 EPCI ayant des valeurs très éloignées des autres sur cet aspect ont été supprimés. Parmi ceux-ci, « Le Grand Paris » et d'autres localités où le prix de l'immobilier est particulièrement élevé, telle que la communauté de communes d'Annemasse-Les Voirons, frontalière avec la Suisse. Le prix de l'immobilier n'est pas le seul élément qui caractérise les valeurs extrêmes identifiées, car notre analyse est multivariée et tient en compte d'autres indicateurs tels que la part de logements vacants ou le niveau de vie médian. 
 
 Pour cet article cherchant à mettre en évidence des facteurs latents, s’exprimant au travers des variables mesurées qui caractérisent les EPCI de la France hexagonale, nous avons fait le choix de supprimer ces 43 EPCI de notre analyse. Si nous conservons ces valeurs extrêmes, nous nous exposons à observer la distance entre les EPCI où le prix de l'immobilier est particulièrement élevé et les autres EPCI et pas la variabilité des EPCI de l'hexagone. Afin de pouvoir faire émerger une structure factorielle qui ait du sens entre les EPCI, nous faisons donc le choix de sortir ces EPCI éloignés des autres de nos analyses. 
 
@@ -499,7 +499,7 @@ psych::KMO(trainingpp)
 psych::cortest.bartlett(trainingpp, n = 587)
 ```
 
-La fonction `check_factostructure()` du package `performance` est une alternative intéressante aux fonctions précedentes, car elle permet de réaliser les deux tests d'un coup.
+La fonction `check_factorstructure()` du package `performance` est une alternative intéressante aux fonctions précedentes, car elle permet de réaliser les deux tests d'un coup.
 
 ```{r}
 performance::check_factorstructure(trainingpp)
@@ -554,7 +554,7 @@ Dans notre exemple, après observation des distributions des données, nous avon
 :::{.callout-note}
 ## Aparte sur les rotations
 
-Afin de pouvoir interpréter plus facilement les résultats des analyses factorielles, il est nécessaire de faire appel à une méthode de rotation (au-delà de 2 facteurs). Le principe de la rotation n'est pas de modifier les relations obtenues entre les variables observées et les facteurs, mais d'améliorer la lisibilité des résultats.
+Afin de pouvoir interpréter plus facilement les résultats des analyses factorielles, il est nécessaire de faire appel à une méthode de rotation (dés 2 facteurs). Le principe de la rotation n'est pas de modifier les relations obtenues entre les variables observées et les facteurs, mais d'améliorer la lisibilité des résultats.
 
 Il existe deux familles de rotation : les rotations orthogonales et les rotations obliques. Les rotations orthogonales doivent être privilégiées lorsque l'on émet l'hypothèse que les facteurs obtenus ne sont pas corrélés entre eux. L'interprétation va alors se centrer sur la relation de chaque variable observée avec chaque facteur. Au contraire, les rotations obliques devront être employées si on suppose que les facteurs obtenus sont corrélés.
 En plus de la matrice de corrélation calculée pour les rotations orthogonales, une matrice supplémentaire incluant les corrélations entre les facteurs va alors être produite. Il est à noter qu'en SHS la plupart des factorisations impliquent une corrélation entre les facteurs : il est assez rare d'obtenir des facteurs qui ne soient pas du tout corrélés. 
@@ -606,7 +606,7 @@ print(factor_loadings_immo)
  )
 ```
 
-Cette structure à 2 facteurs permet de faire émerger, en plus du facteur latent qui serait urbanité/ruralité (*f2*), un autre facteur représentant le coût de la vie (*f1*) sur lequel on observe une corrélation positive avec le prix médian de l'immobilier au m² et le niveau de vie médian, et négative avec la part de logements vacants. Ainsi, les EPCI ayant un score élevé sur ce facteur latent seraient ceux où le niveau de vie médian et le prix de l'immobilier seraient les plus élevés.
+Cette structure à 2 facteurs permet de faire émerger, en plus du facteur latent qui serait urbanité/ruralité (*f2*), un autre facteur qui pourrait représenter une "tension du marché" (*f1*) sur lequel on observe une corrélation positive avec le prix médian de l'immobilier au m² et le niveau de vie médian, et négative avec la part de logements vacants. Ainsi, les EPCI ayant un score élevé sur ce facteur latent seraient ceux où le niveau de vie médian et le prix de l'immobilier seraient les plus élevés.
 
 ```{r, echo = TRUE}
 # Extraction des charges factorielles par variable
@@ -652,7 +652,7 @@ Cette représentation graphique permet bien d'apprècier la proximité entre les
 
 ## Conclusion sur les EFA
 
-Ces EFA réalisées sur la moitié de l'échantillon de données indiquent la possibilité d'envisager un modèle en 1 facteur latent (rural/urbain) ou un modèle en 2 facteurs latents (rural/urbain ; coût de la vie). 
+Ces EFA réalisées sur la moitié de l'échantillon de données indiquent la possibilité d'envisager un modèle en 1 facteur latent (rural/urbain) ou un modèle en 2 facteurs latents (rural/urbain ; tension du marché). 
 
 
 Les structures obtenues, suite aux analyses factorielles exploratoires menées, s'ajustent-elles aux données d'un autre échantillon (tel que la base *testp*) ? Quel est le meilleur modèle : celui à 1 ou 2 facteurs ? Afin de répondre à cette question et d'éprouver le modèle théorique envisagé, il est nécessaire de réaliser des analyses factorielles confirmatoires.
@@ -673,7 +673,7 @@ Nous étudions comment un modèle préétabli dans le cadre d'une théorie, ou s
 
 [^3]: Le RMSEA (*root mean square error of approximation*) est un indice d'ajustement absolu utilisé en analyse factorielle confirmatoire (AFC) pour mesurer l'écart entre un modèle hypothétique et les données observées, tout en tenant compte de la complexité du modèle.
 
-[^4]: Le CFI (*comparative fit index*, ou indice d'ajustement comparatif de Bentler) est un indicateur statistique utilisé en analyse factorielle confirmatoire (AFC) pour mesurer à quel point votre modèle colle aux données par rapport à un modèle « nul » où les variables ne sont pas corrélées.
+[^4]: Le CFI (*comparative fit index*, ou indice d'ajustement comparatif de Bentler) est un indicateur statistique utilisé en analyse factorielle confirmatoire (CFA) pour mesurer à quel point votre modèle colle aux données par rapport à un modèle « nul » où les variables ne sont pas corrélées.
 
 **3. Obtenir les estimations des paramètres** : Après avoir évalué une bonne qualité d'ajustement du modèle aux données présentées, il est nécessaire de vérifier l'importance et le sens des relations entre les variables observées et la (ou les) facteur(s) latent(s). Les paramètres de l'analyse factorielle confirmatoire (charges factorielles, covariances entre les facteurs latents...) sont estimés à l'aide des données observées, l'objectif de l'analyse étant d'obtenir des estimations qui maximisent l'ajustement entre les données observées et le modèle.
 
@@ -691,7 +691,7 @@ L'analyse factorielle confirmatoire fait partie du champ des équations structur
 
 ### Définir un modèle préalable
 
-Cette étape a été réalisée précédemment lors de l'EFA : 2 structures possibles ont été mises en évidence. La première comporte un 1 facteur latent répartissant les éléments relatifs au prix de l'immobilier selon un critère opposant ruralité/urbanité. Le second structure les données en 2 facteurs latents dont l'un toujours sur l'opposition ruralité/urbanité, l'autre portant sur le coût de la vie.
+Cette étape a été réalisée précédemment lors de l'EFA : 2 structures possibles ont été mises en évidence. La première comporte un 1 facteur latent répartissant les éléments relatifs au prix de l'immobilier selon un critère opposant ruralité/urbanité. Le second structure les données en 2 facteurs latents dont l'un toujours sur l'opposition ruralité/urbanité, l'autre portant sur la tension du marché.
 
 Nous allons à présent réaliser deux analyses factorielles confirmatoires afin de sélectionner le modèle qui structure le mieux les données.
 
@@ -741,24 +741,43 @@ fact_2immo <- cfa(model2F, std.lv = T, estimator = "MLR", data = testpp)
 
 ### Lecture des critères d'ajustement (du modèle aux données)
 
-Les sorties d'un modèle d'analyse factorielle confirmatoire sont nombreuses. Nous les détaillons ici pour en avoir une première lecture mais leurs analyses se feront véritablement à l'aide d'autres fonctions. 
+Les sorties d'un modèle d'analyse factorielle confirmatoire sont nombreuses. Leur lecture se fait en deux temps :
 
-Deux grandes étapes seront à évaluer : 
+1. **L'ajustement global** : la matrice de covariances reproduite par le modèle est-elle suffisamment proche de la matrice observée ? C'est l'objet des indices d'ajustement présentés ici.
+2. **Les paramètres** : si l'ajustement est acceptable, on examine la force et le signe des saturations (charges factorielles) et, dans le modèle à 2 facteurs, la corrélation entre les facteurs (section suivante). 
 
-1. L'adéquation du modèle proposé aux données (avec la vérification des indices d'ajustement au modèle). On parle alors de modèle de mesure.
-2. Si le modèle s'ajuste correctement nous pourrons alors étudier sa structure par la force et le signe des saturations obtenues à l'aide de l'estimation des paramètres. On parle alors de modèle de structure. 
+Vérifions à présent la première étape, à savoir l'ajustement du modèle aux données. L'enjeu va être de comparer les deux modèles afin de choisir celui qui s'ajuste le mieux aux données. Pour ce faire, nous pouvons comparer les deux modèles sur différents indices d'ajustement. 
 
-Vérifions à présent la première étape, à savoir l'ajustement du modèle aux données. L'enjeu va être de comparer les deux modèles afin de choisir celui qui s'ajuste le mieux aux données. Pour ce faire, nous pouvons comparer les deux modèles sur différents indices d'ajustement. Différentes solutions sont possibles : 
+Il n'existe pas un indice d'ajustement unique, mais plusieurs familles d'indices, qui ne mesurent pas la même chose. Il est recommandé d'en présenter au moins un de chaque famille :
+ 
+| Indice | Famille | Ce qu'il mesure | Repères usuels |
+|---|---|---|---|
+| χ² | Test exact | L'écart entre matrices observée et reproduite est-il nul ? | p > 0,05 ; presque toujours significatif sur de grands échantillons |
+| RMSEA | Absolu, pénalise la complexité | Erreur d'approximation par degré de liberté | ≤ 0,06 bon ; ≤ 0,08 acceptable |
+| SRMR | Absolu | Moyenne des résidus de corrélation standardisés | ≤ 0,08 |
+| CFI / TLI | Incrémental | Amélioration relative par rapport au modèle d'indépendance | ≥ 0,95 bon ; ≥ 0,90 acceptable |
 
-A. utiliser la fonction `compare_performance()` du package `performance`
 
+ces repères ne doivent pas être appliqués de façon automatique, leur comportement dépend de la taille de l'échantillon, du nombre de variables et de la force des corrélations...
 
+Comme nos modèles sont estimés avec l'estimateur MLR, il faut lire les **versions robustes** des indices, qui tiennent compte de la non-normalité des données. On les obtient avec la fonction `fitMeasures()` de `lavaan` :
+ 
 ```{r}
-# Pour comparer les modèles à l'aide des indices tels que l'AIC, le RMSEA, R2...
-performance::compare_performance(fact_1immo, fact_2immo, verbose = FALSE)
+indices <- c("chisq.scaled", "df.scaled", "pvalue.scaled",
+             "cfi.robust", "tli.robust",
+             "rmsea.robust", "rmsea.ci.lower.robust", "rmsea.ci.upper.robust",
+             "srmr")
+ 
+round(rbind(
+  "1 facteur"  = fitMeasures(fact_1immo, indices),
+  "2 facteurs" = fitMeasures(fact_2immo, indices)
+), 3)
 ```
 
-B. utiliser la fonction `interpret()` du package `effectsize`, qui permet d'évaluer 10 indices d'ajustement les plus couramment employés dans la littérature scientifique.
+Différentes solutions sont possibles : 
+
+
+A. utiliser la fonction `interpret()` du package `effectsize`, qui permet d'évaluer 10 indices d'ajustement les plus couramment employés dans la littérature scientifique.
 
 ```{r}
 # Analyse factorielle confirmatoire - 1 facteur
@@ -768,6 +787,21 @@ effectsize::interpret(fact_1immo)
 effectsize::interpret(fact_2immo)
 ```
 
+A. utiliser la fonction `compare_performance()` du package `performance` pour **comparer les deux modèles.** Le modèle à 1 facteur est un cas particulier du modèle à 2 facteurs : celui où la corrélation entre les deux facteurs vaut 1. Les deux modèles sont donc emboîtés et peuvent être comparés par un test de différence de chi². Avec l'estimateur MLR, ce test doit être corrigé. Les critères d'information (AIC, BIC) complètent cette comparaison : le modèle qui a la valeur la plus faible est préféré.
+
+
+```{r}
+# Test de différence de chi² corrigé (Satorra-Bentler)
+lavTestLRT(fact_1immo, fact_2immo, method = "satorra.bentler.2001")
+
+# Pour comparer les modèles à l'aide des indices tels que l'AIC, le RMSEA, R2...
+performance::compare_performance(fact_1immo, fact_2immo, verbose = FALSE)
+```
+
+Aucun des deux modèles n'atteint les seuils conventionnels d'un bon ajustement : le CFI robuste du modèle à 2 facteurs est de `r round(fitMeasures(fact_2immo, "cfi.robust"), 2)` et son RMSEA robuste de `r round(fitMeasures(fact_2immo, "rmsea.robust"), 3)`. Le modèle à 2 facteurs s'ajuste en revanche significativement mieux que le modèle à 1 facteur, et c'est lui qui obtient les critères d'information les plus faibles.
+ 
+Ces deux constats ne disent pas la même chose. Le second indique que distinguer deux facteurs améliore la description des données. Le premier indique que, même avec deux facteurs, la structure imposée par le modèle reste trop éloignée de la structure observée.
+
 Les deux CFA présentent un ajustement des modèles aux données *testpp* plutôt mauvais. Pour le deuxième modèle toutefois, 2 indices sont considérés comme satisfaisants et 3 indices ont des valeurs très proches des seuils (NFI : 0,8838 ; CFI : 0,.8896 ; IFI : 0,8899). Ces indices indiquent l'écart entre un modèle nul (rien n'est lié) et un modèle saturé (tout est lié avec des coefficients à 1). Le fait que ces indices aient des valeurs de 0.88 ou 0.89 et non de 0.90 n'est pas particulièrement problématique. 
 
 Concrètement, le deuxième modèle testé, avec 2 facteurs latents, permet de mieux rendre compte de la complexité des données, car c'est celui qui s'ajuste le mieux aux données.
@@ -775,7 +809,8 @@ Concrètement, le deuxième modèle testé, avec 2 facteurs latents, permet de m
 :::{.callout-note}
 La fonction `interpret()` donne des résultats pour 10 indices d'ajustement du modèle aux données de l'échantillon. Toutefois, ces indices ont été proposés au fur et à mesure du développement des modèles en équations structurelles et, s'ils ne testent pas exactement la même chose, ils permettent de rendre compte de l'ajustement d'un modèle aux données présentées. Il n'est pas nécessaire que l'ensemble des indices présentés soit satisfaisant pour envisager un bon ajustement. Dans la littérature, certains indices sont sélectionnés et tous ne sont pas présentés. De plus, une utilisation trop contrainte des seuils augmente la probabilité de faux négatifs, c'est-à-dire de considérer qu'un modèle ne s'ajusterait pas aux données alors que si [@Hooper2008SEMFit]. 
 
-Prenons l'exemple d'un indice souvent cité tel que le CFI (*comparative fit indice*). Que fait-il exactement ? Il compare le modèle d’intérêt avec un modèle restreint qui sert de base, en indiquant où se situe le modèle d'intérêt (le nôtre) sur le continuum entre le pire (modèle nul avec un CFI de 0, c'est-à-dire que toutes les relations entre les variables sont rapportées à 0) et le parfait (modèle saturé à 1). Le seuil communément accepté de 0,95 indique une réduction de l’erreur, par rapport au modèle nul, de 95%. Cela signifie que notre modèle s’ajuste à nos données avec un risque de 5% que ce soit du au hasard. Quel que soit le contexte on est satisfait d’avoir une réduction de l’erreur de 95%. Donc plus le seuil est inférieur à 0,95, plus le risque que l’ajustement soit du au hasard augmente. [@VanLaar2021CFI].
+Prenons l'exemple d'un indice souvent cité tel que le CFI (*comparative fit indice*). Que fait-il exactement ? Il compare le modèle testé à un **modèle de base**, ou modèle d'indépendance, dans lequel toutes les covariances entre variables observées sont fixées à 0. Il exprime de combien le modèle testé réduit le mauvais ajustement de ce modèle de base. Un CFI de 0,95 signifie que le modèle testé élimine 95 % du mauvais ajustement (au sens de la non-centralité) du modèle d'indépendance.
+Un CFI de 0,95 ne signifie pas"5 % de risque que l'ajustement soit dû au hasard" . C'est un indice descriptif, comparable dans son esprit à un R² en régression, ce n'est pas une probabilité. Par ailleurs attention lorsque les variables sont fortement corrélées entre elles,il est alors relativement facile d'obtenir un CFI élevé. Inversement, avec des corrélations faibles, un modèle correct peut obtenir un CFI modeste.
 :::
 
 ### Obtenir les estimations des paramètres
@@ -916,7 +951,11 @@ semPlot::semPaths(fact_2immo, "std",
 
 :::
 
-Les représentations graphiques des modèles à 1 facteur et à 2 facteurs illustrent ce que nous observions à la lecture des paramètres et des charges factorielles : c'est-à-dire que les plus élevées sont celles associées à la part des petits logements pour le facteur 2 (*F2*) et au prix médian de l'immobilier au m² pour le facteur 1 (*F1*). L'analyse factorielle confirmatoire vient confirmer que le modèle en 2 facteurs latents structure les données de façon pertinente. La force des liens et leur sens confirment qu'il s'agit bien de la même structure, les mêmes variables sont influencées aussi fortement et dans le même sens par les facteurs latents qu'observé lors de l'EFA.
+Les représentations graphiques des modèles à 1 et 2 facteurs reprennent ce que montrait la lecture des paramètres. Dans le modèle à 2 facteurs, les saturations les plus élevées sont celles de la part de petits logements pour le facteur 2 (F2) et du prix médian au m² pour le facteur 1 (F1). Toutes les variables saturent dans le même sens que lors de l'EFA : la structure identifiée sur l'échantillon d'entraînement se retrouve donc, dans ses grandes lignes, sur l'échantillon test.
+
+Les deux facteurs sont corrélés négativement (r = −0,56) : les EPCI les plus ruraux (F2) sont aussi ceux où le prix de l'immobilier et le niveau de vie sont les plus faibles (F1). Cette corrélation, nette mais éloignée de 1, indique que les deux facteurs sont liés tout en restant distincts. Elle confirme aussi la pertinence d'une rotation oblique lors de l'EFA.
+
+Ce résultat doit toutefois être lu avec prudence. La ressemblance des saturations ne suffit pas à valider le modèle. Comme nous l'avons vu, l'ajustement du modèle à 2 facteurs reste en deçà des seuils habituels. La CFA confirme donc la direction de la structure mise en évidence par l'EFA, et la supériorité du modèle à 2 facteurs sur le modèle à 1 facteur. Elle ne permet pas de conclure que ce modèle rend compte de manière satisfaisante de la structure des données. Il reste à l'améliorer, en tenant compte des contraintes du modèle de mesure
 
 ### Modifier le modèle
 
