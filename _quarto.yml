@@ -4,7 +4,7 @@ project:
     - index.qmd
 
 
-title: "Identifier des facteurs latents en SHS"
+title: "Identifier des facteurs latents"
 subtitle: "Exemples d'application sur des données en géographie en utilisant le couple analyse factorielle exploratoire (EFA) et analyse factorielle confirmatoire (CFA)"
 date: today
 date-modified: today
