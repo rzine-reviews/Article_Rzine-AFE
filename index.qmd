@@ -1,3 +1,9 @@
+---
+format:
+  rzine-html: default
+  rzine-pdf: default
+---
+
 
 ```{r setup, include=FALSE}
 ## Global options
@@ -212,10 +218,20 @@ Les données statistiques proviennent de l’INSEE : 8 variables (sur la populat
 - `part_cadre_profintellec_nbemploi` : proportion des cadres et professions intellectuelles
 
 
-
+::: {.content-visible when-format="html"}
 <center>
-[![](figures/download.png){width=10%}](https://github.com/LeCampionG/Article_Rzine-AFE/raw/main/data/data.zip)</span> <br/> [Télécharger les données](https://github.com/LeCampionG/Article_Rzine-AFE/raw/main/data/data.zip) 
+[![](figures/download.png){width=10%}](data.zip)</span> <br/> [Télécharger les données](data.zip)
 </center>
+:::
+
+::: {.content-visible when-format="pdf"}
+```{=latex}
+\begin{center}
+\href{data.zip}{\includegraphics[width=0.1\textwidth]{figures/download.png}}\\
+\href{data.zip}{\text{Télécharger les données}}
+\end{center}
+```
+:::
 
 <br/>
 
@@ -227,35 +243,20 @@ Import de données :
 dfz <- read.csv2("data/immo_afe.csv", row.names = 1)
 ```
 
-Affichage du tableau de données :
+\
 
-```{r data_imageun_2}
+Affichage des premières lignes du tableau de données :
+
+```{r}
+#| label: tbl-exemple
 #| echo: false
 #| warning: false
-#| eval: !expr knitr::is_html_output()
 #| cache: false
+#| tbl-cap: "Premières lignes du tableau de données"
+#| tbl-cap-location: top
 
-# POUR SORTIE HTML
-library(DT)
-datatable(
-    dfz,
-    rownames = FALSE,
-    extensions = 'Buttons', options = list(
-    dom = 'Bfrtip', pageLength = 3))
+knitr::kable(head(dfz, 4))
 ```
-
-::: {.content-visible when-format="pdf"}
-
-| nom_epci | prix_med | perc_log_vac | perc_maison | perc_tiny_log | dens_pop | med_niveau_vis | part_log_suroccup | part_agri_nb_emploi | part_cadre_profintellec_nbemploi |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| CC Faucigny-Glières | 1.15719203958582 | -0.298481478893622 | -1.31404872045706 | 1.755530807428 | 0.078357991914842 | 1.72253149051171 | 1.24689984141648 | -0.985906146755816 | 0.877367011985432 |
-| CC du Pays de Pontchâteau Saint-Gildas-des-Bois | 0.0601162405575715 | -0.637622425596031 | 0.792599021268266 | -0.376840143235598 | -0.114130890731573 | 0.023546385554703 | -0.632276317542881 | -0.655869836127467 | -0.234376129360538 |
-| CC des Portes de Romilly-sur-Seine | -0.916401778357686 | 0.717621130918189 | -0.152168264772506 | 0.616072529002908 | 0.070872313145259 | -1.51940947506952 | 0.257859757753656 | -0.903397069098729 | -0.02754019608687 |
-| CC Rhône Lez Provence | 0.048060462546272 | 1.10257960126132 | -0.201596137413793 | -0.18122170606066 | 0.023017438153998 | -0.869287623682908 | 0.191923752176135 | -0.635242566713195 | -0.079249179405287 |
-| CC Cœur de Sologne | -0.349780211826611 | 0.219910328129766 | 0.57879389806688 | -0.529387633744097 | -0.319185019884074 | -0.028463362556226 | -0.302596289655275 | -0.862142530270185 | -0.544630029271041 |
-
-:::
-
 
 \
 
