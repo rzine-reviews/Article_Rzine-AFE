@@ -14,6 +14,6 @@ Cet article présente deux méthodes d’analyse factorielle et leurs applicatio
 
 Pour le consulter, cliquez [ici](https://rzine-reviews.github.io/Article_Rzine-AFE/).
 
-
+[![DOI:10.48645/x5xf-b881](https://zenodo.org/badge/DOI/10.48645/x5xf-b881.svg)](https://doi.org/10.48645/x5xf-b881)
 [![License: CC BY-SA 4.0](https://img.shields.io/badge/License-CC%20BY--SA%204.0-lightgrey.svg)](http://creativecommons.org/licenses/by-sa/4.0/)
 
