@@ -1,5 +1,5 @@
-# Identier des facteurs latents en SHS avec R  [<img src="https://rzine.fr/assets/img/rzine.png"  align="right" width="120"/>](http://rzine.fr/)
-### Exemples d’application sur des données en Géographie en utilisant le couple analyse factorielle exploratoire (EFA) / analyse factorielle confirmatoire (CFA)
+# Identifier des facteurs latents  [<img src="https://rzine.fr/assets/img/rzine.png"  align="right" width="120"/>](http://rzine.fr/)
+### Exemples d’application sur des données en géographie en utilisant le couple analyse factorielle exploratoire (EFA) et analyse factorielle confirmatoire (CFA)
 
 **Auteur·es :**     
 Grégoire Le Campion (UMR PASSAGES, CNRS)    

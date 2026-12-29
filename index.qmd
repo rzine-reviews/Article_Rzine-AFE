@@ -27,7 +27,6 @@ knitr::opts_chunk$set(
 
 C'est à cette question que permet, entre autres, de répondre l'analyse multivariée, et par extension les méthodes d'analyse factorielle qui appartiennent à ce champ de méthodes.
 
-
 ## L'Objectif de l'analyse factorielle ?
 
 L'objectif général de l'analyse factorielle est de réduire un nombre important d'informations (c'est-à-dire les valeurs contenues dans différentes variables) à quelques grandes dimensions. Il s'agit donc de synthétiser l'information.
@@ -152,9 +151,11 @@ A partir du moment où un test psychométrique (en psychologie) ou un questionna
 
 Cette approche statistique, très courante en psychologie, peut tout à fait être appliquée aux autres disciplines des SHS, à la fois sur l'exploration des bases de données (EFA), et sur une comparaison dans le temps (couple EFA/CFA). Nous verrons dans cet article comment adapter ce processus statistique à des données non psychologiques.
 
-# Les packages
+# Packages et données
 
-Installation des packages nécessaires :
+## Packages nécessaires
+
+**Installation**
 
 ```{r}
 if (!require("pacman")) install.packages("pacman")
@@ -196,11 +197,11 @@ Les packages non spécifiques aux méthodes présentées :
 
 - [`ggraph`](https://cran.r-project.org/web/packages/ggraph/index.html),  [`ggplot2`](https://cran.r-project.org/web/packages/ggplot2/index.html),  [`RColorBrewer`](https://cran.r-project.org/web/packages/RColorBrewer/index.html) et [`see`](https://cran.r-project.org/web/packages/see/index.html) pour la production de représentations graphiques.
 
-# Les données
+## Données mobilisées
 
 Comment les méthodes d'analyse factorielles issues de l'école anglo-saxonne peuvent-elles constituer une alternative aux analyses factorielles dites géométriques.
 
-Pour illustrer l'intérêt de ces méthodes en dehors de la psychologie, nous utiliserons des données issues de travaux en géographie qui portent sur le prix de l'immobilier. Leur dimension spatiale ne sera pas exploitée car ce n'est pas l'objectif des analyses factorielles. 
+Pour illustrer l'intérêt de ces méthodes en dehors de la psychologie, nous utiliserons des données issues de travaux en géographie qui portent sur le prix de l'immobilier (@tbl-data). Leur dimension spatiale ne sera pas exploitée car ce n'est pas l'objectif des analyses factorielles. 
 
 Les données du prix de l’immobilier par EPCI[^1] (prix médian au m²) sont issues des ventes observées sur l’année 2018, extraites depuis la base de données des notaires de France par Frédéric Audard et Alice Ferrari. Ce fichier a été simplifié pour ne conserver que les variables d’intérêt parmi une cinquantaine.
 Les données statistiques proviennent de l’INSEE : 8 variables (sur la population, le logement, le revenus et le niveau de vie, en 2019) ont été choisies pour leur potentialité à expliquer les variations des prix de l’immobilier.
@@ -235,30 +236,32 @@ Les données statistiques proviennent de l’INSEE : 8 variables (sur la populat
 
 <br/>
 
-Import de données :
-
+Chargement des données :
 
 ```{r, echo = TRUE}
-# Chargement des données
 dfz <- read.csv2("data/immo_afe.csv", row.names = 1)
 ```
 
-\
-
-Affichage des premières lignes du tableau de données :
 
 ```{r}
-#| label: tbl-exemple
+#| label: tbl-data
 #| echo: false
 #| warning: false
 #| cache: false
-#| tbl-cap: "Premières lignes du tableau de données"
+#| tbl-cap: "Prix de l’immobilier et variables sur la population et le logement par EPCI, 2019 (*immo_afe.csv*)."
 #| tbl-cap-location: top
+#| html-table-processing: none
 
-knitr::kable(head(dfz, 4))
+library(kableExtra)
+knitr::kable(head(dfz, 5),
+             format = if (knitr::is_html_output()) "html" else "latex",
+             booktabs = TRUE,
+             digits = 4) |>
+  kable_styling(font_size = 11) |>
+  row_spec(0:5, font_size = if (knitr::is_html_output()) 11 else 9) |> 
+  kable_styling(latex_options = "scale_down")
+
 ```
-
-\
 
 Comme expliqué précédemment, l’EFA et la CFA doivent être menées sur des observations différentes. Nous répartissons donc aléatoirement les EPCI en deux échantillons distincts : le premier sert à explorer la structure des données (EFA), le second à la tester (CFA).
 
@@ -266,7 +269,7 @@ Comme expliqué précédemment, l’EFA et la CFA doivent être menées sur des 
 # On fixe une graine qui permet de conserver la même répartition
 set.seed(345)
 
-# Partitionnement - 50% des individus dans l'échantillon d'entrainement
+# Partitionnement - 50% des individus dans l'échantillon d’entraînement
 partitions <- datawizard::data_partition(dfz, proportion = 0.5)
 training <- partitions$p_0.5
 test <- partitions$test
@@ -286,8 +289,9 @@ La description des données constitue toujours la première étape. Le code ci-d
 
 ```{r}
 table1(
-  ~ prix_med + perc_log_vac + perc_maison + perc_tiny_log + dens_pop + med_niveau_vis +
-    part_log_suroccup + part_agri_nb_emploi + part_cadre_profintellec_nbemploi,
+  ~ prix_med + perc_log_vac + perc_maison + perc_tiny_log + dens_pop + 
+    med_niveau_vis + part_log_suroccup + part_agri_nb_emploi + 
+    part_cadre_profintellec_nbemploi,
   data = training
 )
 ```
@@ -312,10 +316,12 @@ hist(dfgraph$perc_maison, main = "perc_maison", cex.main = 1.7, xlab = NULL)
 hist(dfgraph$perc_tiny_log, main = "perc_tiny_log", cex.main = 1.7, xlab = NULL)
 hist(dfgraph$dens_pop, main = "dens_pop", cex.main = 1.7, xlab = NULL)
 hist(dfgraph$med_niveau_vis, main = "med_niveau_vis", cex.main = 1.7, xlab = NULL)
-hist(dfgraph$part_log_suroccup, main = "part_log_suroccup", cex.main = 1.7, xlab = NULL)
-hist(dfgraph$part_agri_nb_emploi, main = "part_agri_nb_emploi", cex.main = 1.7, xlab = NULL)
-hist(dfgraph$part_cadre_profintellec_nbemploi, main = "part_cadre_profintellec_nbemploi", 
-     cex.main = 1.7, xlab = NULL)
+hist(dfgraph$part_log_suroccup, 
+     main = "part_log_suroccup", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$part_agri_nb_emploi, 
+     main = "part_agri_nb_emploi", cex.main = 1.7, xlab = NULL)
+hist(dfgraph$part_cadre_profintellec_nbemploi, 
+     main = "part_cadre_profintellec_nbemploi", cex.main = 1.7, xlab = NULL)
 ```
 
 
@@ -324,7 +330,7 @@ hist(dfgraph$part_cadre_profintellec_nbemploi, main = "part_cadre_profintellec_n
 
 Comme toutes les méthodes statistiques, les analyses factorielles ont un certain nombre de prérequis à vérifier. Ne pas en tenir compte expose à des résultats biaisés voire erronés.
 
-### Les *outliers* : comment les gérer ?
+### Comment gérer les *outliers* ?
 
 :::{.callout-important}
 La question du traitement de ces individus extrêmes est loin d'être simple. Elle doit faire l'objet d'une réflexion et de choix qu'il faut pouvoir assumer tant statistiquement que théoriquement.
@@ -337,7 +343,7 @@ Un grand nombre d’indicateurs et de distances permettent d'identifier des *out
 Dans notre exemple, nous testons donc la présence d'individus extrêmes sur les deux bases de données « entraînement » et « test ». Pour cela, nous utilisons la distance de MCD[^2] (*minimum covariance determinant*) robuste, conseillée par la littérature dans un contexte d'analyse multivariée. 
 
 :::{.callout-note}
-Les scripts des traitements des valeurs extrêmes sur les bases de données *training* et *test* sont disponibles en fin d'article (voir [**Annexes**](#annexes)).
+Les scripts des traitements des valeurs extrêmes sur les bases de données `training` et `test` sont disponibles en fin d'article (voir [**Annexes**](#annexes)).
 :::
 
 [^2]: L'estimateur du déterminant de la covariance minimale (MCD) est une méthode statistique robuste servant à estimer le centre (moyenne) et la dispersion (matrice de covariance) de données multivariées en présence de valeurs aberrantes (outliers).
@@ -374,7 +380,7 @@ plot(t1111mah$`mcd_tp11p$raw.mah`)
 trainingp <- t11p_B
 ```
 
-25 observations ont ainsi été supprimées de cette base de données d'entraînement (voir [Annexes](#annexes)). Une nouvelle lecture graphique ne témoignant plus d’éloignements visibles significatifs, nous décidons de ne pas supprimer davantage d'observations. Les données sans valeurs extrêmes sont dans l'objet *trainingp*.
+25 observations ont ainsi été supprimées de cette base de données d'entraînement (voir [Annexes](#annexes)). Une nouvelle lecture graphique ne témoignant plus d’éloignements visibles significatifs, nous décidons de ne pas supprimer davantage d'observations. Les données sans valeurs extrêmes sont dans l'objet `trainingp`.
 
 ```{r}
 #| echo: false
@@ -405,7 +411,7 @@ plot(t222mah$`mcd_tp22$raw.mah`)
 testp <- t2p_B2
 ```
 
-18 observations ont également été supprimées de la base de données *test* (voir [Annexes](#annexes)). Après cette suppression, nous avons vérifié à nouveau la présence d'outlier, et décidons de ne pas retirer davantage de données. Les données sans valeurs extrêmes sont dans l'objet *testp*.
+18 observations ont également été supprimées de la base de données `test` (voir [Annexes](#annexes)). Après cette suppression, nous avons vérifié à nouveau la présence d'outlier, et décidons de ne pas retirer davantage de données. Les données sans valeurs extrêmes sont dans l'objet `testp`.
 
 Ainsi, 43 *outliers* ont été retirés des bases de données sur le prix de l'immobilier. C'est-à-dire que 43 EPCI ayant des valeurs très éloignées des autres sur cet aspect ont été supprimés. Parmi ceux-ci, « Le Grand Paris » et d'autres localités où le prix de l'immobilier est particulièrement élevé, telle que la communauté de communes d'Annemasse-Les Voirons, frontalière avec la Suisse. Le prix de l'immobilier n'est pas le seul élément qui caractérise les valeurs extrêmes identifiées, car notre analyse est multivariée et tient en compte d'autres indicateurs tels que la part de logements vacants ou le niveau de vie médian. 
 
@@ -426,20 +432,22 @@ Cette étape est fondamentale car elle permet d'étudier les relations entre les
 Comme nous avons pu l'observer précédemment avec les histogrammes des distributions des variables, celles-ci ne suivent pas une loi normale. Le coefficient de corrélation de Pearson n'étant pas stable sur des données non normales, nous lui préfererons celui de Spearman pour calculer la matrice de corrélation :
 
 ::: {.panel-tabset}
-## Corrélation sur *trainingp*
+##### Corrélation sur `trainingp`
 ```{r}
 # Matrice de corrélation et résumé statistique
-correlation(trainingp, method = "spearman") %>% summary(redundant = FALSE)
+correlation(trainingp, method = "spearman") %>% 
+  summary(redundant = FALSE)
 ```
 
-## Corrélation sur *testp*
+##### Corrélation sur `testp`
 ```{r}
 # Matrice de corrélation et résumé statistique
-correlation(testp, method = "spearman") %>% summary(redundant = FALSE)
+correlation(testp, method = "spearman") %>% 
+  summary(redundant = FALSE)
 ```
 :::
 
-Les résultats sont similaires pour les deux matrices réalisées sur les deux jeux de données *trainingp* et *testp*. La matrice de corrélation obtenue à partir des données *trainingp* indique que les variables sont corrélées et que nous ne sommes pas en présence d'une hétérogénéité d'informations. Toutefois, on observe des corrélations fortes entre certaines variables, notamment entre la part de logement sur-occupés (`part_log_suroccup`) et la proportion de maisons (`perc_maison`) avec un coefficient de -0,68. Ou encore entre la part de logements sur-occupés et la part de petits logements (`perc_tiny_log`) avec un coefficient de corrélation de 0,76.
+Les résultats sont similaires pour les deux matrices réalisées sur les deux jeux de données `trainingp` et `testp`. La matrice de corrélation obtenue à partir des données `trainingp` indique que les variables sont corrélées et que nous ne sommes pas en présence d'une hétérogénéité d'informations. Toutefois, on observe des corrélations fortes entre certaines variables, notamment entre la part de logement sur-occupés (`part_log_suroccup`) et la proportion de maisons (`perc_maison`) avec un coefficient de -0,68. Ou encore entre la part de logements sur-occupés et la part de petits logements (`perc_tiny_log`) avec un coefficient de corrélation de 0,76.
 
 Est-il absolument nécessaire de conserver toutes ces variables ? Apportent-elles toutes une part d'information singulière ou y a-t-il redondance d'information entre ces variables ? Leur coprésence dans le modèle à tester est-elle source de biais ?
 
@@ -451,12 +459,12 @@ Il est important de vérifier si nous ne sommes pas en présence d'une multicoli
 
 ::: {.panel-tabset}
 
-## Test du VIF sur *trainingp*
+##### Test du VIF sur `trainingp`
 ```{r, echo = TRUE}
 vifstep(trainingp, method = "spearman")
 ```
 
-## Test du VIF sur *testp*
+##### Test du VIF sur `testp`
 ```{r}
 vifstep(testp, method = "spearman")
 ```
@@ -468,18 +476,19 @@ Bien que la fonction ne signale aucun problème de multicolinéarité, nous obse
 ```{r}
 # Suppression de la variable "part_log_suroccup"
 trainingpp <- subset(trainingp, select = -c(part_log_suroccup))
+
 testpp <- subset(testp, select = -c(part_log_suroccup))
 ```
 
 ::: {.panel-tabset}
 
-## Test du VIF sur *trainingpp*
+##### Test du VIF sur `trainingpp`
 ```{r}
 # Test du VIF
 vifstep(trainingpp, method = "spearman")
 ```
 
-## Test du VIF sur *testpp*
+##### Test du VIF sur `testpp`
 ```{r}
 # Test du VIF
 vifstep(testpp, method = "spearman")
@@ -687,7 +696,7 @@ Cette représentation graphique permet bien d'apprécier la proximité entre les
 Ces EFA réalisées sur la moitié de l'échantillon de données indiquent la possibilité d'envisager un modèle en 1 facteur latent (rural/urbain) ou un modèle en 2 facteurs latents (rural/urbain ; tension du marché). 
 
 
-Les structures obtenues s'ajustent-elles aux données d'un autre échantillon (tel que la base *testp*) ? Quel est le meilleur modèle : celui à 1 ou 2 facteurs ? Afin de répondre à cette question et d'éprouver le modèle théorique envisagé, il est nécessaire de réaliser des analyses factorielles confirmatoires.
+Les structures obtenues s'ajustent-elles aux données d'un autre échantillon (tel que la base `testp`) ? Quel est le meilleur modèle : celui à 1 ou 2 facteurs ? Afin de répondre à cette question et d'éprouver le modèle théorique envisagé, il est nécessaire de réaliser des analyses factorielles confirmatoires.
 
 # L'analyse factorielle confirmatoire
 
@@ -729,7 +738,7 @@ Nous allons à présent réaliser deux analyses factorielles confirmatoires afin
 
 ### Réalisation des CFA
 
-Les CFA sont réalisées sur les données *testpp*, afin de tester la structure factorielle sur un autre échantillon que celui qui a été utilisé lors des EFA, comme préconisé dans la littérature scientifique.
+Les CFA sont réalisées sur les données `testpp`, afin de tester la structure factorielle sur un autre échantillon que celui qui a été utilisé lors des EFA, comme préconisé dans la littérature scientifique.
 
 
 ```{r}
@@ -796,14 +805,11 @@ Comme nos modèles sont estimés avec l'estimateur MLR, il faut lire les **versi
  
 ```{r}
 indices <- c("chisq.scaled", "df.scaled", "pvalue.scaled",
-             "cfi.robust", "tli.robust",
-             "rmsea.robust", "rmsea.ci.lower.robust", "rmsea.ci.upper.robust",
-             "srmr")
+             "cfi.robust", "tli.robust", "rmsea.robust", 
+             "rmsea.ci.lower.robust", "rmsea.ci.upper.robust", "srmr")
  
-round(rbind(
-  "1 facteur"  = fitMeasures(fact_1immo, indices),
-  "2 facteurs" = fitMeasures(fact_2immo, indices)
-), 3)
+round(rbind("1 facteur"  = fitMeasures(fact_1immo, indices),
+            "2 facteurs" = fitMeasures(fact_2immo, indices)), 3)
 ```
 
 Différentes solutions sont possibles : 
@@ -835,7 +841,7 @@ Aucun des deux modèles n'atteint les seuils conventionnels d'un bon ajustement 
  
 Ces deux constats ne disent pas la même chose. Le second indique que distinguer deux facteurs améliore la description des données. Le premier indique que, même avec deux facteurs, la structure imposée par le modèle reste trop éloignée de la structure observée.
 
-Les deux CFA présentent un ajustement des modèles aux données *testpp* plutôt mauvais. Pour le deuxième modèle toutefois, 2 indices sont considérés comme satisfaisants et 3 indices ont des valeurs très proches des seuils (NFI : 0,8838 ; CFI : 0,8896 ; IFI : 0,8899). Ces indices indiquent l'écart entre un modèle nul (rien n'est lié) et un modèle saturé (tout est lié avec des coefficients à 1). Le fait que ces indices aient des valeurs de 0,88 ou 0,89 et non de 0,90 n'est pas particulièrement problématique. 
+Les deux CFA présentent un ajustement des modèles aux données `testpp` plutôt mauvais. Pour le deuxième modèle toutefois, 2 indices sont considérés comme satisfaisants et 3 indices ont des valeurs très proches des seuils (NFI : 0,8838 ; CFI : 0,8896 ; IFI : 0,8899). Ces indices indiquent l'écart entre un modèle nul (rien n'est lié) et un modèle saturé (tout est lié avec des coefficients à 1). Le fait que ces indices aient des valeurs de 0,88 ou 0,89 et non de 0,90 n'est pas particulièrement problématique. 
 
 Concrètement, le deuxième modèle testé, avec 2 facteurs latents, permet de mieux rendre compte de la complexité des données, car c'est celui qui s'ajuste le mieux aux données.
 
@@ -920,7 +926,7 @@ Les couleurs renvoient au signe de la corrélation et l'épaisseur à la force d
 Représentations graphiques des CFA :
 
 ::: {.panel-tabset}
-## Pour le modèle à 1 facteur
+#####  Pour le modèle à 1 facteur
 
 ```{r}
 #| code-fold: true
@@ -951,7 +957,7 @@ semPlot::semPaths(fact_1immo, "std",
 )
 ```
 
-## Pour le modèle à 2 facteurs
+##### Pour le modèle à 2 facteurs
 
 ```{r}
 #| code-fold: true
@@ -999,7 +1005,9 @@ La fonction `modindices()` du package `lavaan` permet d'afficher directement ces
 Pour des raisons de lisibilité, les indices de modification sont présentés uniquement pour le modèle à 2 facteurs.
 
 ```{r, echo = TRUE}
-modindices(fact_2immo) %>% arrange(-mi) %>% head(20)
+modindices(fact_2immo) %>% 
+  arrange(-mi) %>%
+  head(20)
 ```
 
 
@@ -1017,10 +1025,10 @@ Si vous souhaitez explorer vos données et identifier des facteurs latents corr�
 
 # Annexes {.unnumbered}
 
-Vous retrouverez ci-dessous les scripts ayant permis d'identifier et de supprimer les valeurs extrême sur les deux jeux de de données *training* et *test*. Pour cela, nous utilisons la distance de MCD robuste. 
+Vous retrouverez ci-dessous les scripts ayant permis d'identifier et de supprimer les valeurs extrême sur les deux jeux de de données `training` et `test`. Pour cela, nous utilisons la distance de MCD robuste. 
 
 ::: {.panel-tabset}
-## Pour les données *training*
+##### Pour les données `training`
 
 ```{r}
 #| echo: true
@@ -1081,7 +1089,7 @@ plot(t1111mah$`mcd_tp11p$raw.mah`)
 trainingp <- t11p_B
 ```
 
-## Pour les données *test*
+##### Pour les données `test`
 
 ```{r}
 #| echo: true
